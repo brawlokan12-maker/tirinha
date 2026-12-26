@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "title": "O Cangaceiro que Tinha Medo de Galinha",
+ "style": "cordel",
+ "format": "page",
+ "characters": [
+  {
+   "id": "ze",
+   "name": "Zé Trovão",
+   "preset": "cangaceiro",
+   "sex": "male",
+   "age": "adult",
+   "build": "strong",
+   "height": "tall",
+   "skin": "tan",
+   "face": "jaw",
+   "brows": "bushy",
+   "facialHair": "handlebar",
+   "hat": "cangaceiro",
+   "marks": [
+    "scar"
+   ]
+  },
+  {
+   "id": "zefa",
+   "name": "Dona Zefa",
+   "preset": "grandma",
+   "sex": "female",
+   "age": "elder",
+   "build": "round",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "white"
+   },
+   "glasses": "round",
+   "outfit": {
+    "top": "dress",
+    "topColor": "coral",
+    "pattern": "floral",
+    "shoes": "sandals"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "sertao",
+   "time": "day",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "No sertão de Quixadá,\nZé Trovão era o terror:\nnem onça, nem delegado\nlhe causava algum temor.",
+   "characters": [
+    {
+     "id": "ze",
+     "face": "proud",
+     "pose": "handsOnHips"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "ze",
+     "text": "Eu não tenho medo de **nada**!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "scene": "farm",
+   "shot": "medium",
+   "size": "normal",
+   "characters": [
+    {
+     "id": "zefa",
+     "face": "skeptical",
+     "pose": "pointing"
+    },
+    {
+     "id": "ze",
+     "face": "smug",
+     "pose": "armsCrossed"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "zefa",
+     "text": "Se é valente, Zé Trovão,\ne não corre de ninguém,\nvá buscar no meu terreiro\no ovo que a Chica tem!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "ze",
+     "text": "Um ovo? Moleza!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "normal",
+   "characters": [
+    {
+     "id": "ze",
+     "face": "speechless",
+     "pose": "standing",
+     "facing": "left",
+     "holding": "basket"
+    }
+   ],
+   "objects": [
+    {
+     "name": "chicken",
+     "x": "left"
+    }
+   ],
+   "sfx": [
+    "CÓ?"
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "large",
+   "border": "jagged",
+   "backdrop": "red",
+   "characters": [
+    {
+     "id": "ze",
+     "face": {
+      "name": "terrified",
+      "intensity": 1.4
+     },
+     "pose": "panic"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "ze",
+     "text": "Valei-me, meu **Padim Ciço**!\nQue bicho feio do cão!\nTem bico, tem pena e unha!\nMe acuda, meu capitão!",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "focus"
+   ],
+   "sfx": [
+    "CÓCÓRICÓ!"
+   ]
+  },
+  {
+   "scene": "farm",
+   "time": "sunset",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Mais tarde",
+   "characters": [
+    {
+     "id": "zefa",
+     "face": "amused",
+     "pose": "handsOnHips"
+    },
+    {
+     "id": "ze",
+     "face": "pleading",
+     "pose": "hide",
+     "facing": "left"
+    }
+   ],
+   "objects": [
+    {
+     "name": "chicken",
+     "x": "left"
+    },
+    {
+     "name": "crate",
+     "x": "right"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "zefa",
+     "text": "Saia daí, cabra frouxo,\nque a galinha já dormiu!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "ze",
+     "text": "Só saio, Dona Zefinha,\nse ela sair do **Brasil**!",
+     "kind": "weak"
+    }
+   ]
+  }
+ ]
+}

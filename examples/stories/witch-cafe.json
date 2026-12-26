@@ -1,0 +1,227 @@
+{
+ "version": 1,
+ "title": "The First Customer",
+ "style": "clearline",
+ "format": "webtoon",
+ "characters": [
+  {
+   "id": "hazel",
+   "name": "Hazel",
+   "sex": "female",
+   "age": "adult",
+   "build": "curvy",
+   "height": "short",
+   "skin": "brown",
+   "preset": "witch",
+   "hair": {
+    "style": "longCurly",
+    "color": "ginger"
+   },
+   "eyes": {
+    "color": "green",
+    "shape": "big"
+   },
+   "face": "round",
+   "nose": "round",
+   "marks": [
+    "freckles"
+   ],
+   "glasses": "round",
+   "hat": "wizard",
+   "outfit": {
+    "top": "apron",
+    "topColor": "purple",
+    "bottom": "longSkirt",
+    "bottomColor": "black",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "vlad",
+   "name": "Vlad",
+   "species": "vampire",
+   "sex": "male",
+   "age": "adult",
+   "build": "slim",
+   "height": "tall",
+   "skin": "porcelain",
+   "hair": {
+    "style": "slick",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "red",
+    "shape": "hooded"
+   },
+   "brows": "thick",
+   "face": "long",
+   "nose": "pointed",
+   "outfit": {
+    "top": "suit",
+    "topColor": "burgundy",
+    "bottom": "pants",
+    "bottomColor": "black",
+    "shoes": "shoes"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "cafe",
+   "time": "night",
+   "shot": "wide",
+   "size": "large",
+   "caption": "Opening night. Five minutes to closing.",
+   "characters": [
+    {
+     "id": "hazel",
+     "face": "hopeful",
+     "pose": "prayer"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "hazel",
+     "text": "Just one customer. **Any** customer.",
+     "kind": "whisper"
+    }
+   ],
+   "objects": [
+    {
+     "name": "table",
+     "x": "right"
+    },
+    {
+     "name": "plant",
+     "x": "left",
+     "back": true
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "hazel",
+     "face": "excited",
+     "pose": "openArms"
+    },
+    {
+     "id": "vlad",
+     "face": "serene",
+     "pose": "handsBehind"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "hazel",
+     "text": "Welcome! You are my **first** customer!"
+    },
+    {
+     "speaker": "vlad",
+     "text": "One coffee. Dark as my soul."
+    }
+   ],
+   "objects": [
+    {
+     "name": "door",
+     "x": "right",
+     "back": true
+    }
+   ],
+   "sfx": [
+    "DING!"
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "hazel",
+     "face": "proud",
+     "pose": "offer",
+     "holding": "basket"
+    },
+    {
+     "id": "vlad",
+     "face": "terrified",
+     "pose": "recoil"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "hazel",
+     "text": "It comes with free garlic bread!"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "size": "large",
+   "backdrop": "red",
+   "border": "jagged",
+   "characters": [
+    {
+     "id": "vlad",
+     "face": {
+      "name": "panicked",
+      "intensity": 1.3
+     },
+     "pose": "scream"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "vlad",
+     "text": "Take it **AWAY!**",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "shot": "knee",
+   "characters": [
+    {
+     "id": "hazel",
+     "face": "guilty",
+     "pose": "hide",
+     "holding": "basket"
+    },
+    {
+     "id": "vlad",
+     "face": "embarrassed",
+     "pose": "handBehindHead"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "large",
+   "characters": [
+    {
+     "id": "hazel",
+     "face": "dumbfounded",
+     "pose": "slump"
+    },
+    {
+     "id": "vlad",
+     "face": "innocent",
+     "pose": "handsOnHeart"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "hazel",
+     "text": "I am so sorry. I forgot about vampires and garlic."
+    },
+    {
+     "speaker": "vlad",
+     "text": "Garlic? I love garlic. I'm **gluten free**."
+    }
+   ]
+  }
+ ]
+}

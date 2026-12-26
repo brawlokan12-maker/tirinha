@@ -1,0 +1,232 @@
+{
+ "version": 1,
+ "title": "Super Grandma: The Five O'Clock Show",
+ "style": "pop",
+ "format": "page",
+ "characters": [
+  {
+   "id": "rosa",
+   "name": "Grandma Rosa",
+   "preset": "superhero",
+   "sex": "female",
+   "age": "elder",
+   "build": "round",
+   "height": "short",
+   "skin": "warm",
+   "hair": {
+    "style": "bun",
+    "color": "white"
+   },
+   "eyes": {
+    "color": "blue",
+    "shape": "round"
+   },
+   "face": "round",
+   "glasses": "round",
+   "marks": [
+    "rosy"
+   ],
+   "outfit": {
+    "top": "super",
+    "topColor": "purple",
+    "emblem": "heart",
+    "bottom": "skirt",
+    "bottomColor": "pink",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "nick",
+   "name": "Nick",
+   "sex": "male",
+   "age": "adult",
+   "build": "slim",
+   "height": "tall",
+   "skin": "light",
+   "hair": {
+    "style": "messy",
+    "color": "darkBrown"
+   },
+   "brows": "bushy",
+   "nose": "long",
+   "face": "long",
+   "facialHair": "stubble",
+   "hat": "beanie",
+   "outfit": {
+    "top": "sweater",
+    "topColor": "black",
+    "pattern": "stripes",
+    "bottom": "pants",
+    "bottomColor": "gray",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "city",
+   "time": "sunset",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "4:52 PM. Eight minutes to the big wedding episode.",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "excited",
+     "pose": "walk",
+     "holding": "bag"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "rosa",
+     "text": "Today Ricardo **finally** gets married!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "nick",
+     "text": "Nobody move! This is a robbery!",
+     "kind": "shout"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "annoyed",
+     "pose": "handsOnHips"
+    },
+    {
+     "id": "nick",
+     "face": "smug",
+     "pose": "hold",
+     "holding": "moneyBag"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "rosa",
+     "text": "Can you do this tomorrow, dear?",
+     "kind": "speech"
+    },
+    {
+     "speaker": "nick",
+     "text": "Out of my way, granny!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "large",
+   "border": "jagged",
+   "backdrop": "yellow",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "determined",
+     "pose": "punch"
+    },
+    {
+     "id": "nick",
+     "face": "shocked",
+     "pose": "recoil"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "rosa",
+     "text": "My show starts at **FIVE!**",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "POW!"
+   ]
+  },
+  {
+   "shot": "knee",
+   "caption": "5:40 PM. The police had a lot of questions.",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "panicked",
+     "pose": "headInHands"
+    },
+    {
+     "id": "nick",
+     "face": {
+      "surprised": 0.6,
+      "guilty": 0.4
+     },
+     "pose": "sitFloor"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "rosa",
+     "text": "I am missing the wedding!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "nick",
+     "text": "Wait. **Ricardo's** wedding? That was TODAY?",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "scene": "livingRoom",
+   "time": "night",
+   "shot": "full",
+   "caption": "6:01 PM",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "heartbroken",
+     "pose": "slump"
+    }
+   ],
+   "objects": [
+    {
+     "name": "tv",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "rosa",
+     "face": "shocked",
+     "pose": "phone",
+     "holding": "phone"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "nick",
+     "text": "Granny? It's the robber. I only get one call.",
+     "kind": "electric"
+    },
+    {
+     "speaker": "rosa",
+     "text": "And?",
+     "kind": "whisper"
+    },
+    {
+     "speaker": "nick",
+     "text": "The jail has a TV. He married the **TWIN!**",
+     "kind": "electric"
+    }
+   ]
+  }
+ ]
+}

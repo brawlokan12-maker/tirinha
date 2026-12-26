@@ -1,0 +1,153 @@
+{
+ "version": 1,
+ "title": "A Ursinha e a Lua",
+ "style": "storybook",
+ "format": "page",
+ "characters": [
+  {
+   "id": "nina",
+   "name": "Nina",
+   "species": "bear",
+   "sex": "female",
+   "age": "child",
+   "build": "round",
+   "height": "short",
+   "eyes": {
+    "color": "darkBrown",
+    "shape": "round"
+   },
+   "hat": "nightcap",
+   "outfit": {
+    "top": "dress",
+    "topColor": "lavender",
+    "pattern": "stars",
+    "bottom": "none",
+    "shoes": "barefoot"
+   }
+  },
+  {
+   "id": "lua",
+   "name": "Lua",
+   "sex": "female",
+   "age": "elder"
+  }
+ ],
+ "panels": [
+  {
+   "scene": "bedroom",
+   "time": "night",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "A floresta inteira já dormia. Quase inteira.",
+   "characters": [
+    {
+     "id": "nina",
+     "face": {
+      "tired": 0.6,
+      "sad": 0.4
+     },
+     "pose": "sitFloor"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "nina",
+     "text": "Já contei todas as ovelhas. Até as repetidas!",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bed",
+     "x": "right"
+    },
+    {
+     "name": "lamp",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "nina",
+     "face": "pleading",
+     "pose": "prayer"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "nina",
+     "text": "Dona Lua, o sono não vem. Você me ajuda?",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "nina",
+     "face": "curious",
+     "pose": "handOnCheek"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "lua",
+     "text": "Ajudo. Mas ninguém nunca **me** conta uma história...",
+     "kind": "whisper"
+    },
+    {
+     "speaker": "nina",
+     "text": "Eu conto!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "backdrop": "blue",
+   "border": "round",
+   "characters": [
+    {
+     "id": "nina",
+     "face": "sleepy",
+     "pose": "relax"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "nina",
+     "text": "Era uma vez... uma lua... que...",
+     "kind": "weak"
+    }
+   ],
+   "effects": [
+    "sparkle"
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "time": "night",
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "nina",
+     "face": "asleep",
+     "pose": "sleep",
+     "symbols": "zzz"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "lua",
+     "text": "Boa noite, Nina. Amanhã você me conta o final.",
+     "kind": "whisper"
+    }
+   ]
+  }
+ ]
+}

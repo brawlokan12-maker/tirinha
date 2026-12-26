@@ -1,0 +1,218 @@
+{
+ "version": 1,
+ "title": "A Receita da Vó",
+ "style": "sketch",
+ "format": "page",
+ "characters": [
+  {
+   "id": "vo",
+   "name": "Vó Lurdes",
+   "sex": "female",
+   "age": "elder",
+   "build": "round",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "white"
+   },
+   "eyes": {
+    "color": "hazel",
+    "shape": "downturned"
+   },
+   "brows": "thin",
+   "nose": "round",
+   "face": "round",
+   "lips": {
+    "color": "burgundy"
+   },
+   "marks": [
+    "mole"
+   ],
+   "glasses": "half",
+   "outfit": {
+    "top": "dress",
+    "topColor": "lavender",
+    "pattern": "floral",
+    "shoes": "sandals"
+   }
+  },
+  {
+   "id": "theo",
+   "name": "Théo",
+   "sex": "male",
+   "age": "child",
+   "build": "slim",
+   "skin": "golden",
+   "hair": {
+    "style": "curly",
+    "color": "darkBrown"
+   },
+   "eyes": {
+    "color": "green",
+    "shape": "big"
+   },
+   "brows": "thick",
+   "nose": "small",
+   "face": "oval",
+   "marks": [
+    "freckles"
+   ],
+   "outfit": {
+    "top": "overalls",
+    "topColor": "teal",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "kitchen",
+   "time": "morning",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Domingo, na casa da vó",
+   "characters": [
+    {
+     "id": "theo",
+     "face": "excited",
+     "pose": "cheer"
+    },
+    {
+     "id": "vo",
+     "face": "proud",
+     "pose": "handsOnHips"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "theo",
+     "text": "Hoje eu faço um pão **igual** ao seu!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "vo",
+     "text": "Então lava essa mão, menino.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "caption": "Uma hora de forno depois",
+   "characters": [
+    {
+     "id": "theo",
+     "face": {
+      "sad": 0.6,
+      "frustrated": 0.4
+     },
+     "pose": "hold",
+     "holding": "pan"
+    },
+    {
+     "id": "vo",
+     "face": "touched",
+     "pose": "handsTogether"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "theo",
+     "text": "Ficou duro. Eu estraguei a sua receita.",
+     "kind": "weak"
+    }
+   ],
+   "effects": [
+    "dust"
+   ]
+  },
+  {
+   "shot": "knee",
+   "characters": [
+    {
+     "id": "theo",
+     "face": "curious",
+     "pose": "standing"
+    },
+    {
+     "id": "vo",
+     "face": "shy",
+     "pose": "offer",
+     "holding": "book"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "vo",
+     "text": "Abre. É o meu caderno de receitas.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "theo",
+     "face": "surprised",
+     "pose": "reading",
+     "holding": "book"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "theo",
+     "text": "\"1974: duro.\" \"1988: queimou.\" \"Domingo passado: quase\"... Vó, você **nunca** acertou?",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "extreme",
+   "backdrop": "warm",
+   "characters": [
+    {
+     "id": "vo",
+     "face": {
+      "touched": 0.7,
+      "guilty": 0.3
+     }
+    }
+   ]
+  },
+  {
+   "scene": "kitchen",
+   "time": "sunset",
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "theo",
+     "face": "touched",
+     "pose": "hug"
+    },
+    {
+     "id": "vo",
+     "face": {
+      "happy": 0.6,
+      "crying": 0.4
+     },
+     "pose": "hug"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "vo",
+     "text": "Nunca. Se eu acertasse, que desculpa eu ia ter pra te chamar todo domingo?",
+     "kind": "speech"
+    },
+    {
+     "speaker": "theo",
+     "text": "Então domingo a gente erra **de novo**.",
+     "kind": "speech"
+    }
+   ]
+  }
+ ]
+}

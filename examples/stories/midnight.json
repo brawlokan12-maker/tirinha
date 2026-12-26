@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "language": "pt-BR",
+  "title": "O último biscoito",
+  "style": "classic",
+  "format": "page",
+  "layout": [1, 2, 1],
+  "characters": [
+    {
+      "id": "tom",
+      "sex": "male",
+      "species": "fox",
+      "build": "slim",
+      "eyes": { "color": "green", "shape": "almond" },
+      "outfit": { "top": "hoodie", "topColor": "#206778", "bottom": "jeans", "bottomColor": "#2a213a" }
+    },
+    {
+      "id": "mel",
+      "sex": "female",
+      "species": "cat",
+      "skin": "#ebae58",
+      "eyes": "amber",
+      "outfit": { "top": "sweater", "topColor": "#ad3451", "bottom": "pants", "bottomColor": "#39365a" }
+    }
+  ],
+  "panels": [
+    {
+      "scene": "kitchen",
+      "time": "night",
+      "shot": "wide",
+      "characters": [
+        { "id": "tom", "pose": "sneak", "face": "focused" },
+        { "id": "mel", "pose": "armsCrossed", "face": "suspicious" }
+      ],
+      "dialogue": [{ "speaker": "mel", "text": "Nem pense nisso." }]
+    },
+    {
+      "shot": "close",
+      "characters": [{ "id": "tom", "face": "innocent", "pose": "pointSelf" }],
+      "dialogue": [{ "speaker": "tom", "text": "Eu? Só vim beber água." }]
+    },
+    {
+      "shot": "close",
+      "characters": [{ "id": "mel", "face": "skeptical", "facing": "left", "pose": "armsCrossed" }],
+      "dialogue": [{ "speaker": "mel", "text": "Com um prato?" }]
+    },
+    {
+      "shot": "medium",
+      "characters": [
+        { "id": "tom", "face": "grin", "pose": "offer", "holding": "cookiePlate" },
+        { "id": "mel", "pose": "handOnCheek", "face": "amused", "holding": "plate" }
+      ],
+      "dialogue": [
+        { "speaker": "tom", "text": "Me pegou." },
+        { "speaker": "mel", "text": "Metade e eu esqueço." }
+      ]
+    }
+  ]
+}

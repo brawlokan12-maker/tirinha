@@ -1,0 +1,255 @@
+{
+ "version": 1,
+ "title": "Ao Pé da Letra",
+ "style": "flat",
+ "format": "page",
+ "characters": [
+  {
+   "id": "celia",
+   "name": "Célia",
+   "sex": "female",
+   "age": "adult",
+   "build": "curvy",
+   "height": "average",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "darkBrown",
+    "shape": "almond"
+   },
+   "brows": "thick",
+   "face": "round",
+   "lips": {
+    "color": "red"
+   },
+   "glasses": "cat",
+   "outfit": {
+    "top": "blouse",
+    "topColor": "coral",
+    "bottom": "midi",
+    "bottomColor": "navy",
+    "shoes": "heels"
+   }
+  },
+  {
+   "id": "beto",
+   "name": "Beto-3000",
+   "species": "robot",
+   "sex": "neutral",
+   "build": "strong",
+   "height": "tall",
+   "skin": "sky",
+   "outfit": {
+    "top": "vest",
+    "topColor": "yellow",
+    "bottom": "pants",
+    "bottomColor": "gray",
+    "shoes": "shoes"
+   }
+  },
+  {
+   "id": "davi",
+   "name": "Davi",
+   "sex": "male",
+   "age": "adult",
+   "build": "slim",
+   "height": "short",
+   "skin": "light",
+   "hair": {
+    "style": "curly",
+    "color": "ginger"
+   },
+   "face": "long",
+   "facialHair": "moustache",
+   "outfit": {
+    "top": "sweater",
+    "topColor": "green",
+    "pattern": "stripes",
+    "bottom": "jeans",
+    "bottomColor": "navy",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "office",
+   "time": "morning",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Segunda-feira, 8h. Primeiro dia.",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "happy",
+     "pose": "openArms"
+    },
+    {
+     "id": "beto",
+     "face": "excited",
+     "pose": "salute"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Bem-vindo, Beto! Vai lá **quebrar o gelo** com o pessoal.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "beto",
+     "text": "Entendido!",
+     "kind": "electric"
+    }
+   ],
+   "objects": [
+    {
+     "name": "plant",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "knee",
+   "border": "jagged",
+   "characters": [
+    {
+     "id": "davi",
+     "face": "panicked",
+     "pose": "recoil",
+     "holding": "glass"
+    },
+    {
+     "id": "beto",
+     "face": "proud",
+     "pose": "holdUp",
+     "holding": "hammer"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "davi",
+     "text": "Meu chá gelado!",
+     "kind": "shout"
+    },
+    {
+     "speaker": "beto",
+     "text": "Gelo quebrado. Próxima tarefa?",
+     "kind": "electric"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "CRAC!"
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "tired",
+     "pose": "facepalm"
+    },
+    {
+     "id": "beto",
+     "face": "curious",
+     "pose": "standing"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Ai, ai... Hoje eu vou passar o dia **apagando incêndio**.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "beto",
+     "text": "Incêndio?!",
+     "kind": "electric"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "large",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "furious",
+     "pose": "rage"
+    },
+    {
+     "id": "beto",
+     "face": "determined",
+     "pose": "throw",
+     "holding": "bucket"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "SOME DA MINHA **FRENTE**!",
+     "kind": "shout"
+    }
+   ],
+   "objects": [
+    {
+     "name": "puddle",
+     "x": "left"
+    }
+   ],
+   "sfx": [
+    "TCHÁÁÁ!"
+   ]
+  },
+  {
+   "shot": "close",
+   "backdrop": "blue",
+   "characters": [
+    {
+     "id": "beto",
+     "face": "thinking",
+     "pose": "handOnChin",
+     "symbols": "dots"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "beto",
+     "face": "proud",
+     "pose": "thumbsUp",
+     "facing": "right"
+    },
+    {
+     "id": "celia",
+     "face": "speechless",
+     "pose": "slump",
+     "facing": "right"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "beto",
+     "text": "Pronto, chefe. Agora estou **atrás**.",
+     "kind": "electric"
+    }
+   ],
+   "objects": [
+    {
+     "name": "puddle",
+     "x": "right"
+    }
+   ]
+  }
+ ]
+}

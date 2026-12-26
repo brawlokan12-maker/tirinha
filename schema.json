@@ -1,0 +1,3691 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "tirinha story",
+ "type": "object",
+ "description": "The whole comic.",
+ "properties": {
+  "$schema": {
+   "description": "For editors that complete JSON",
+   "type": "string"
+  },
+  "version": {
+   "description": "The version of this format: 1",
+   "type": "number",
+   "minimum": 1,
+   "maximum": 1
+  },
+  "title": {
+   "description": "Drawn at the top of the page",
+   "type": "string"
+  },
+  "showTitle": {
+   "description": "false: keep the title only for screen readers",
+   "type": "boolean"
+  },
+  "author": {
+   "description": "Drawn at the bottom",
+   "type": "string"
+  },
+  "style": {
+   "description": "classic when you leave it out",
+   "anyOf": [
+    {
+     "$ref": "#/$defs/style"
+    },
+    {
+     "$ref": "#/$defs/StyleSpec"
+    }
+   ]
+  },
+  "format": {
+   "description": "page when you leave it out",
+   "$ref": "#/$defs/format"
+  },
+  "language": {
+   "description": "For example pt-BR. It is written in the SVG, for screen readers.",
+   "type": "string"
+  },
+  "characters": {
+   "description": "The cast",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Character"
+   }
+  },
+  "panels": {
+   "description": "The moments, in order",
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/Panel"
+   },
+   "minItems": 1
+  },
+  "layout": {
+   "description": "Panels in each row, for example [1, 2, 1]",
+   "type": "array",
+   "items": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 6
+   }
+  },
+  "letterSize": {
+   "description": "1 is normal",
+   "type": "number",
+   "minimum": 0.6,
+   "maximum": 1.6
+  },
+  "panelHeight": {
+   "description": "1 is normal",
+   "type": "number",
+   "minimum": 0.5,
+   "maximum": 2
+  },
+  "background": {
+   "description": "The color of walls and skies",
+   "anyOf": [
+    {
+     "enum": [
+      "red",
+      "orange",
+      "yellow",
+      "green",
+      "teal",
+      "blue",
+      "navy",
+      "purple",
+      "pink",
+      "brown",
+      "beige",
+      "white",
+      "gray",
+      "black",
+      "lime",
+      "cream",
+      "burgundy",
+      "sky",
+      "mint",
+      "gold",
+      "lavender",
+      "olive",
+      "coral",
+      "khaki",
+      "silver"
+     ]
+    },
+    {
+     "type": "string",
+     "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+    }
+   ]
+  },
+  "seed": {
+   "description": "Changes small random things: clouds, wobble",
+   "anyOf": [
+    {
+     "type": "string"
+    },
+    {
+     "type": "number",
+     "minimum": -1000000000000000,
+     "maximum": 1000000000000000
+    }
+   ]
+  }
+ },
+ "required": [
+  "panels"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "StyleSpec": {
+   "type": "object",
+   "description": "A style with small changes.",
+   "properties": {
+    "base": {
+     "description": "The style to start from",
+     "$ref": "#/$defs/style"
+    },
+    "line": {
+     "description": "The width of the ink line",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "ink": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "paper": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "wobble": {
+     "description": "A hand that shakes",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 3
+    },
+    "head": {
+     "description": "The size of the head",
+     "type": "number",
+     "minimum": 0.7,
+     "maximum": 1.7
+    },
+    "limb": {
+     "description": "How thick arms and legs are",
+     "type": "number",
+     "minimum": 0.5,
+     "maximum": 1.3
+    },
+    "shade": {
+     "description": "false: no shadows",
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Character": {
+   "type": "object",
+   "description": "One person of the story. Only id is needed.",
+   "properties": {
+    "id": {
+     "description": "The panels use it to call this person. It also chooses everything you leave out, always the same way.",
+     "type": "string"
+    },
+    "name": {
+     "description": "The name for people. Screen readers say it.",
+     "type": "string"
+    },
+    "preset": {
+     "description": "A ready costume. Every other field wins over it.",
+     "$ref": "#/$defs/preset"
+    },
+    "seed": {
+     "description": "Change it to get other choices for what you leave out",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "number",
+       "minimum": -1000000000000000,
+       "maximum": 1000000000000000
+      }
+     ]
+    },
+    "species": {
+     "description": "human when you leave it out",
+     "$ref": "#/$defs/species"
+    },
+    "sex": {
+     "$ref": "#/$defs/sex"
+    },
+    "age": {
+     "description": "adult when you leave it out",
+     "$ref": "#/$defs/age"
+    },
+    "build": {
+     "description": "average when you leave it out",
+     "$ref": "#/$defs/build"
+    },
+    "height": {
+     "description": "1 is average",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/height"
+      },
+      {
+       "type": "number",
+       "minimum": 0.75,
+       "maximum": 1.3
+      }
+     ]
+    },
+    "headSize": {
+     "description": "1 is normal",
+     "type": "number",
+     "minimum": 0.8,
+     "maximum": 1.3
+    },
+    "skin": {
+     "description": "Skin or fur",
+     "anyOf": [
+      {
+       "enum": [
+        "porcelain",
+        "light",
+        "warm",
+        "golden",
+        "tan",
+        "brown",
+        "dark",
+        "deep",
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "second": {
+     "description": "Animals: the belly and the snout",
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "patch": {
+     "description": "Animals: a patch around the eye",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "anyOf": [
+        {
+         "enum": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "teal",
+          "blue",
+          "navy",
+          "purple",
+          "pink",
+          "brown",
+          "beige",
+          "white",
+          "gray",
+          "black",
+          "lime",
+          "cream",
+          "burgundy",
+          "sky",
+          "mint",
+          "gold",
+          "lavender",
+          "olive",
+          "coral",
+          "khaki",
+          "silver"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+       ]
+      }
+     ]
+    },
+    "stripes": {
+     "description": "Animals: stripes",
+     "type": "boolean"
+    },
+    "face": {
+     "description": "The shape of the face",
+     "$ref": "#/$defs/face"
+    },
+    "ears": {
+     "$ref": "#/$defs/ears"
+    },
+    "hair": {
+     "description": "A style, or an object",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/hairStyle"
+      },
+      {
+       "$ref": "#/$defs/HairLook"
+      }
+     ]
+    },
+    "eyes": {
+     "description": "A color, or an object",
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "enum": [
+          "brown",
+          "darkBrown",
+          "hazel",
+          "green",
+          "blue",
+          "gray",
+          "amber",
+          "violet",
+          "red",
+          "black",
+          "pink",
+          "orange",
+          "yellow",
+          "teal",
+          "navy",
+          "purple",
+          "beige",
+          "white",
+          "lime",
+          "cream",
+          "burgundy",
+          "sky",
+          "mint",
+          "gold",
+          "lavender",
+          "olive",
+          "coral",
+          "khaki",
+          "silver"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+       ]
+      },
+      {
+       "$ref": "#/$defs/EyeLook"
+      }
+     ]
+    },
+    "brows": {
+     "description": "A size, or an object",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/brows"
+      },
+      {
+       "$ref": "#/$defs/BrowLook"
+      }
+     ]
+    },
+    "nose": {
+     "$ref": "#/$defs/nose"
+    },
+    "lips": {
+     "description": "A color, or an object",
+     "anyOf": [
+      {
+       "anyOf": [
+        {
+         "enum": [
+          "natural",
+          "red",
+          "pink",
+          "dark",
+          "none",
+          "orange",
+          "yellow",
+          "green",
+          "teal",
+          "blue",
+          "navy",
+          "purple",
+          "brown",
+          "beige",
+          "white",
+          "gray",
+          "black",
+          "lime",
+          "cream",
+          "burgundy",
+          "sky",
+          "mint",
+          "gold",
+          "lavender",
+          "olive",
+          "coral",
+          "khaki",
+          "silver"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+       ]
+      },
+      {
+       "$ref": "#/$defs/LipLook"
+      }
+     ]
+    },
+    "facialHair": {
+     "$ref": "#/$defs/facialHair"
+    },
+    "marks": {
+     "description": "One, or a list",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/marks"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/marks"
+       }
+      }
+     ]
+    },
+    "glasses": {
+     "$ref": "#/$defs/glasses"
+    },
+    "glassesColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "hat": {
+     "$ref": "#/$defs/hat"
+    },
+    "hatColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "mask": {
+     "$ref": "#/$defs/mask"
+    },
+    "outfit": {
+     "description": "A top, or an object",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/top"
+      },
+      {
+       "$ref": "#/$defs/Outfit"
+      }
+     ]
+    },
+    "cape": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "anyOf": [
+        {
+         "enum": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "teal",
+          "blue",
+          "navy",
+          "purple",
+          "pink",
+          "brown",
+          "beige",
+          "white",
+          "gray",
+          "black",
+          "lime",
+          "cream",
+          "burgundy",
+          "sky",
+          "mint",
+          "gold",
+          "lavender",
+          "olive",
+          "coral",
+          "khaki",
+          "silver"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+       ]
+      }
+     ]
+    },
+    "scarf": {
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "anyOf": [
+        {
+         "enum": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "teal",
+          "blue",
+          "navy",
+          "purple",
+          "pink",
+          "brown",
+          "beige",
+          "white",
+          "gray",
+          "black",
+          "lime",
+          "cream",
+          "burgundy",
+          "sky",
+          "mint",
+          "gold",
+          "lavender",
+          "olive",
+          "coral",
+          "khaki",
+          "silver"
+         ]
+        },
+        {
+         "type": "string",
+         "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+        }
+       ]
+      }
+     ]
+    },
+    "tie": {
+     "description": "true, or \"bow\"",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "enum": [
+        "bow"
+       ]
+      }
+     ]
+    },
+    "tieColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "sash": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "necklace": {
+     "type": "boolean"
+    },
+    "earrings": {
+     "type": "boolean"
+    },
+    "backpack": {
+     "type": "boolean"
+    },
+    "gloves": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "accent": {
+     "description": "The color of small things: tie, scarf, belt",
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "accent2": {
+     "description": "The color of patterns and emblems",
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "HairLook": {
+   "type": "object",
+   "properties": {
+    "style": {
+     "$ref": "#/$defs/hairStyle"
+    },
+    "color": {
+     "anyOf": [
+      {
+       "enum": [
+        "black",
+        "darkBrown",
+        "brown",
+        "lightBrown",
+        "blond",
+        "platinum",
+        "red",
+        "ginger",
+        "gray",
+        "white",
+        "blue",
+        "pink",
+        "purple",
+        "green",
+        "teal",
+        "orange",
+        "yellow",
+        "navy",
+        "beige",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "streak": {
+     "description": "A lock in another color",
+     "anyOf": [
+      {
+       "enum": [
+        "black",
+        "darkBrown",
+        "brown",
+        "lightBrown",
+        "blond",
+        "platinum",
+        "red",
+        "ginger",
+        "gray",
+        "white",
+        "blue",
+        "pink",
+        "purple",
+        "green",
+        "teal",
+        "orange",
+        "yellow",
+        "navy",
+        "beige",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "beard": {
+     "description": "The beard, when it is not the color of the hair",
+     "anyOf": [
+      {
+       "enum": [
+        "black",
+        "darkBrown",
+        "brown",
+        "lightBrown",
+        "blond",
+        "platinum",
+        "red",
+        "ginger",
+        "gray",
+        "white",
+        "blue",
+        "pink",
+        "purple",
+        "green",
+        "teal",
+        "orange",
+        "yellow",
+        "navy",
+        "beige",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "EyeLook": {
+   "type": "object",
+   "properties": {
+    "color": {
+     "anyOf": [
+      {
+       "enum": [
+        "brown",
+        "darkBrown",
+        "hazel",
+        "green",
+        "blue",
+        "gray",
+        "amber",
+        "violet",
+        "red",
+        "black",
+        "pink",
+        "orange",
+        "yellow",
+        "teal",
+        "navy",
+        "purple",
+        "beige",
+        "white",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "shape": {
+     "$ref": "#/$defs/eyeShape"
+    },
+    "spacing": {
+     "description": "How far apart they are",
+     "$ref": "#/$defs/eyeSpacing"
+    },
+    "lashes": {
+     "description": "Long lashes. Without it, the sex decides.",
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "BrowLook": {
+   "type": "object",
+   "properties": {
+    "size": {
+     "$ref": "#/$defs/brows"
+    },
+    "color": {
+     "anyOf": [
+      {
+       "enum": [
+        "black",
+        "darkBrown",
+        "brown",
+        "lightBrown",
+        "blond",
+        "platinum",
+        "red",
+        "ginger",
+        "gray",
+        "white",
+        "blue",
+        "pink",
+        "purple",
+        "green",
+        "teal",
+        "orange",
+        "yellow",
+        "navy",
+        "beige",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "LipLook": {
+   "type": "object",
+   "properties": {
+    "size": {
+     "$ref": "#/$defs/lips"
+    },
+    "color": {
+     "description": "none for no color",
+     "anyOf": [
+      {
+       "enum": [
+        "natural",
+        "red",
+        "pink",
+        "dark",
+        "none",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Outfit": {
+   "type": "object",
+   "properties": {
+    "top": {
+     "$ref": "#/$defs/top"
+    },
+    "topColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "under": {
+     "description": "What is seen under a jacket, a coat or a vest",
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "bottom": {
+     "$ref": "#/$defs/bottom"
+    },
+    "bottomColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "shoes": {
+     "$ref": "#/$defs/shoes"
+    },
+    "shoesColor": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "pattern": {
+     "description": "Drawn on the top, in the color accent2",
+     "$ref": "#/$defs/pattern"
+    },
+    "emblem": {
+     "description": "On the chest",
+     "$ref": "#/$defs/emblem"
+    },
+    "tights": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "apron": {
+     "description": "The color of the apron, with \"top\": \"apron\"",
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Panel": {
+   "type": "object",
+   "description": "One moment. Everything can be left out.",
+   "properties": {
+    "scene": {
+     "description": "Stays the same until you change it",
+     "$ref": "#/$defs/scene"
+    },
+    "time": {
+     "description": "Stays the same until you change it",
+     "$ref": "#/$defs/time"
+    },
+    "shot": {
+     "description": "The distance of the camera. Without it, tirinha directs.",
+     "$ref": "#/$defs/shot"
+    },
+    "size": {
+     "description": "wide is a full row",
+     "$ref": "#/$defs/size"
+    },
+    "border": {
+     "$ref": "#/$defs/border"
+    },
+    "backdrop": {
+     "description": "A plain color in place of the scene",
+     "anyOf": [
+      {
+       "enum": [
+        "warm",
+        "cold",
+        "red",
+        "pink",
+        "yellow",
+        "green",
+        "purple",
+        "blue",
+        "dark",
+        "black",
+        "white",
+        "cream",
+        "teal",
+        "orange",
+        "scene"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "characters": {
+     "description": "From left to right: ids, or objects",
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "$ref": "#/$defs/Actor"
+       }
+      ]
+     },
+     "maxItems": 6
+    },
+    "dialogue": {
+     "description": "In the order it is said",
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "$ref": "#/$defs/Line"
+       }
+      ]
+     }
+    },
+    "caption": {
+     "description": "A text, or an object",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "$ref": "#/$defs/Caption"
+      }
+     ]
+    },
+    "sfx": {
+     "description": "Sounds: \"POP!\", or a list",
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "$ref": "#/$defs/Sound"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    "objects": {
+     "description": "Names, or objects",
+     "type": "array",
+     "items": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/object"
+       },
+       {
+        "$ref": "#/$defs/Thing"
+       }
+      ]
+     }
+    },
+    "effects": {
+     "description": "One, or a list",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/effect"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/effect"
+       }
+      }
+     ]
+    },
+    "tilt": {
+     "description": "Tilts the camera, in degrees",
+     "type": "number",
+     "minimum": -14,
+     "maximum": 14
+    },
+    "silhouette": {
+     "description": "People are black shapes",
+     "type": "boolean"
+    },
+    "spacing": {
+     "description": "Extra space between subjects in non-close shots, in drawing units. An adult is about 380 tall.",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 300
+    },
+    "close": {
+     "description": "People stand very near each other",
+     "type": "boolean"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Actor": {
+   "type": "object",
+   "description": "One person in one panel.",
+   "properties": {
+    "id": {
+     "description": "Who",
+     "type": "string"
+    },
+    "face": {
+     "description": "An expression, a mix, or a strength",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/expression"
+      },
+      {
+       "$ref": "#/$defs/FaceMix"
+      }
+     ]
+    },
+    "pose": {
+     "description": "A name, or your own. Without it, the face chooses.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/pose"
+      },
+      {
+       "$ref": "#/$defs/PoseSpec"
+      }
+     ]
+    },
+    "facing": {
+     "description": "People look at each other when you leave it out",
+     "$ref": "#/$defs/facing"
+    },
+    "yaw": {
+     "description": "How much the head turns: 0 is to the front",
+     "type": "number",
+     "minimum": -1,
+     "maximum": 1
+    },
+    "holding": {
+     "description": "A thing in the right hand, or one for each hand",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/holding"
+      },
+      {
+       "$ref": "#/$defs/InHands"
+      }
+     ]
+    },
+    "symbols": {
+     "description": "Signs around the head. [] for none.",
+     "anyOf": [
+      {
+       "$ref": "#/$defs/symbol"
+      },
+      {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/symbol"
+       }
+      }
+     ]
+    },
+    "x": {
+     "description": "The place in the panel. Without it, people stand in the order of the list.",
+     "anyOf": [
+      {
+       "enum": [
+        "left",
+        "center",
+        "right"
+       ]
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "front": {
+     "description": "In front of the others",
+     "type": "boolean"
+    },
+    "seat": {
+     "description": "false: no box under a person who sits",
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "FaceMix": {
+   "type": "object",
+   "description": "A mix, {\"sad\": 0.6, \"angry\": 0.4}, a strength, {\"name\": \"happy\", \"intensity\": 1.4}, or single muscles, {\"name\": \"happy\", \"px\": -1}.",
+   "properties": {
+    "name": {
+     "$ref": "#/$defs/expression"
+    },
+    "intensity": {
+     "description": "1 is normal",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 2
+    },
+    "neutral": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "content": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "happy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "joyful": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "laughing": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "grin": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "excited": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "proud": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "relieved": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "grateful": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "hopeful": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "playful": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "amused": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dreamy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "serene": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "triumphant": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "inLove": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "flirty": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "kiss": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "shy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "touched": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sad": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "disappointed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "crying": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sobbing": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "heartbroken": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "lonely": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "pleading": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "guilty": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "regret": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "annoyed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "angry": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "furious": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "grumpy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "frustrated": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "jealous": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "determined": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "evil": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "smug": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "contempt": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "worried": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "nervous": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "scared": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "terrified": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "panicked": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "embarrassed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "surprised": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "shocked": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "amazed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "speechless": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dumbfounded": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "disgusted": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sick": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sour": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "skeptical": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "unimpressed": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "thinking": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "confused": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "curious": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "suspicious": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "focused": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "inspired": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "bored": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sarcastic": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "innocent": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "tired": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "sleepy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "asleep": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "dizzy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "hurt": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "knockedOut": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "hungry": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "delicious": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "eating": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "cold": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "hot": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "talking": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "shouting": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "whispering": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "singing": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "whistling": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "crazy": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "bi": {
+     "description": "inner brow up",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "bo": {
+     "description": "outer brow up",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "ba": {
+     "description": "brow arch",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "bl": {
+     "description": "only the left brow up",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "eo": {
+     "description": "eye open, 1 is normal",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "el": {
+     "description": "lower lid up",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "es": {
+     "description": "upper lid slant",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "ps": {
+     "description": "pupil size",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "px": {
+     "description": "look left or right",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "py": {
+     "description": "look up or down",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "s": {
+     "description": "mouth curve, + is a smile",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "o": {
+     "description": "mouth open",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "w": {
+     "description": "mouth width",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "mx": {
+     "description": "mouth to one side",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "my": {
+     "description": "mouth height",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "blush": {
+     "description": "red cheeks",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "sweat": {
+     "description": "drops of sweat",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    },
+    "tears": {
+     "description": "tears",
+     "type": "number",
+     "minimum": -3,
+     "maximum": 3
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "PoseSpec": {
+   "type": "object",
+   "description": "Your own pose. L is the arm on the left of the page.",
+   "properties": {
+    "name": {
+     "description": "Start from this pose and change the rest",
+     "$ref": "#/$defs/pose"
+    },
+    "L": {
+     "$ref": "#/$defs/Arm"
+    },
+    "R": {
+     "$ref": "#/$defs/Arm"
+    },
+    "legL": {
+     "description": "Two angles, [thigh, shin]",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -220,
+      "maximum": 220
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "legR": {
+     "description": "Two angles, [thigh, shin]",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -220,
+      "maximum": 220
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "lean": {
+     "description": "The whole trunk, in degrees",
+     "type": "number",
+     "minimum": -90,
+     "maximum": 90
+    },
+    "curve": {
+     "description": "How much the back bends",
+     "type": "number",
+     "minimum": -0.5,
+     "maximum": 0.5
+    },
+    "turn": {
+     "description": "The trunk turns to the side",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "tilt": {
+     "description": "The head, in degrees",
+     "type": "number",
+     "minimum": -60,
+     "maximum": 60
+    },
+    "hip": {
+     "description": "The hips to one side",
+     "type": "number",
+     "minimum": -40,
+     "maximum": 40
+    },
+    "shrug": {
+     "description": "The shoulders up",
+     "type": "number",
+     "minimum": -15,
+     "maximum": 20
+    },
+    "toes": {
+     "description": "Both feet point forward",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "air": {
+     "description": "How high above the floor",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 300
+    },
+    "floor": {
+     "description": "Sits on the floor",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "seat": {
+     "description": "Sits on a seat",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "spin": {
+     "description": "Turns the whole figure, in degrees",
+     "type": "number",
+     "minimum": -180,
+     "maximum": 180
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Arm": {
+   "type": "object",
+   "description": "Use a, or to.",
+   "properties": {
+    "a": {
+     "description": "Two angles, [upper arm, forearm]: 0 is down, 90 is away from the body, 180 is up, negative goes across the body",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -220,
+      "maximum": 220
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "to": {
+     "description": "Or: reach for a point of the body",
+     "enum": [
+      "hip",
+      "pocket",
+      "belly",
+      "heart",
+      "chest",
+      "lap",
+      "chin",
+      "mouth",
+      "cheek",
+      "cheekL",
+      "cheekR",
+      "eyes",
+      "forehead",
+      "templeL",
+      "templeR",
+      "crown",
+      "nape",
+      "kneeL",
+      "kneeR",
+      "crossL",
+      "crossR",
+      "armL",
+      "armR",
+      "elbowR"
+     ]
+    },
+    "x": {
+     "description": "With to: move the hand to the right",
+     "type": "number",
+     "minimum": -200,
+     "maximum": 200
+    },
+    "y": {
+     "description": "With to: move the hand down",
+     "type": "number",
+     "minimum": -200,
+     "maximum": 200
+    },
+    "e": {
+     "description": "With to: where the elbow is on the trunk, [-1 to 1 across, 0 hip to 1 neck]",
+     "type": "array",
+     "items": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 3
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "hand": {
+     "$ref": "#/$defs/hand"
+    },
+    "dir": {
+     "description": "The angle of the hand",
+     "type": "number",
+     "minimum": -360,
+     "maximum": 360
+    },
+    "up": {
+     "description": "The elbow goes up",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "over": {
+     "description": "In front of the face",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "back": {
+     "description": "Behind the body",
+     "anyOf": [
+      {
+       "type": "boolean"
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "order": {
+     "description": "The arm with the higher number is in front",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 9
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "InHands": {
+   "type": "object",
+   "properties": {
+    "left": {
+     "$ref": "#/$defs/holding"
+    },
+    "right": {
+     "$ref": "#/$defs/holding"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "Line": {
+   "type": "object",
+   "description": "One balloon.",
+   "properties": {
+    "text": {
+     "description": "**word** makes it strong",
+     "type": "string"
+    },
+    "speaker": {
+     "description": "The id of who says it. Not in the panel: the tail goes out of the panel.",
+     "type": "string"
+    },
+    "kind": {
+     "description": "speech when you leave it out",
+     "$ref": "#/$defs/balloon"
+    },
+    "from": {
+     "description": "Where a voice from outside comes from",
+     "enum": [
+      "left",
+      "right",
+      "top",
+      "bottom"
+     ]
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "Caption": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "at": {
+     "enum": [
+      "top",
+      "bottom"
+     ]
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "Sound": {
+   "type": "object",
+   "properties": {
+    "text": {
+     "type": "string"
+    },
+    "size": {
+     "enum": [
+      "small",
+      "normal",
+      "large"
+     ]
+    },
+    "color": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "spin": {
+     "description": "In degrees",
+     "type": "number",
+     "minimum": -45,
+     "maximum": 45
+    }
+   },
+   "required": [
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "Thing": {
+   "type": "object",
+   "description": "A thing on the floor or in the air.",
+   "properties": {
+    "name": {
+     "$ref": "#/$defs/object"
+    },
+    "x": {
+     "anyOf": [
+      {
+       "enum": [
+        "left",
+        "center",
+        "right"
+       ]
+      },
+      {
+       "type": "number",
+       "minimum": 0,
+       "maximum": 1
+      }
+     ]
+    },
+    "y": {
+     "description": "Above the floor",
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "scale": {
+     "type": "number",
+     "minimum": 0.2,
+     "maximum": 4
+    },
+    "color": {
+     "anyOf": [
+      {
+       "enum": [
+        "red",
+        "orange",
+        "yellow",
+        "green",
+        "teal",
+        "blue",
+        "navy",
+        "purple",
+        "pink",
+        "brown",
+        "beige",
+        "white",
+        "gray",
+        "black",
+        "lime",
+        "cream",
+        "burgundy",
+        "sky",
+        "mint",
+        "gold",
+        "lavender",
+        "olive",
+        "coral",
+        "khaki",
+        "silver"
+       ]
+      },
+      {
+       "type": "string",
+       "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"
+      }
+     ]
+    },
+    "front": {
+     "description": "In front of the people",
+     "type": "boolean"
+    },
+    "back": {
+     "description": "Far behind",
+     "type": "boolean"
+    },
+    "flip": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "style": {
+   "enum": [
+    "classic",
+    "clearline",
+    "manga",
+    "pop",
+    "noir",
+    "storybook",
+    "flat",
+    "sketch",
+    "rubberhose",
+    "chibi",
+    "cordel",
+    "chalk"
+   ]
+  },
+  "format": {
+   "enum": [
+    "page",
+    "strip",
+    "square",
+    "story",
+    "webtoon"
+   ]
+  },
+  "scene": {
+   "enum": [
+    "livingRoom",
+    "kitchen",
+    "bedroom",
+    "bathroom",
+    "office",
+    "classroom",
+    "cafe",
+    "library",
+    "hospital",
+    "lab",
+    "shop",
+    "gym",
+    "stage",
+    "bus",
+    "street",
+    "city",
+    "park",
+    "forest",
+    "beach",
+    "mountain",
+    "desert",
+    "sertao",
+    "farm",
+    "snow",
+    "space",
+    "underwater",
+    "castle",
+    "cave",
+    "rooftop",
+    "void"
+   ]
+  },
+  "time": {
+   "enum": [
+    "day",
+    "morning",
+    "sunset",
+    "night",
+    "storm"
+   ]
+  },
+  "shot": {
+   "enum": [
+    "extreme",
+    "close",
+    "medium",
+    "knee",
+    "full",
+    "wide"
+   ]
+  },
+  "size": {
+   "enum": [
+    "small",
+    "normal",
+    "large",
+    "wide"
+   ]
+  },
+  "border": {
+   "enum": [
+    "normal",
+    "none",
+    "slant",
+    "round",
+    "jagged"
+   ]
+  },
+  "effect": {
+   "enum": [
+    "focus",
+    "speed",
+    "impact",
+    "rays",
+    "rain",
+    "snowfall",
+    "sparkle",
+    "confetti",
+    "hearts",
+    "gloom",
+    "dust",
+    "dark"
+   ]
+  },
+  "symbol": {
+   "enum": [
+    "hearts",
+    "heart",
+    "brokenHeart",
+    "vein",
+    "scribble",
+    "shiver",
+    "gloom",
+    "burst",
+    "dots",
+    "swirl",
+    "question",
+    "exclaim",
+    "idea",
+    "zzz",
+    "stars",
+    "notes",
+    "sparkles",
+    "flowers",
+    "steam",
+    "halo"
+   ]
+  },
+  "object": {
+   "enum": [
+    "dog",
+    "cat",
+    "bird",
+    "chicken",
+    "plant",
+    "table",
+    "desk",
+    "chair",
+    "sofa",
+    "armchair",
+    "bed",
+    "stool",
+    "bench",
+    "lamp",
+    "tv",
+    "computer",
+    "box",
+    "crate",
+    "chest",
+    "trash",
+    "bike",
+    "car",
+    "tree",
+    "pine",
+    "bush",
+    "rock",
+    "mailbox",
+    "signpost",
+    "fire",
+    "tombstone",
+    "snowman",
+    "rocket",
+    "cake",
+    "gift",
+    "ball",
+    "soccerBall",
+    "bomb",
+    "door",
+    "ufo",
+    "puddle",
+    "books",
+    "phone",
+    "cup",
+    "coffee",
+    "glass",
+    "book",
+    "newspaper",
+    "letter",
+    "paper",
+    "flower",
+    "bouquet",
+    "balloon",
+    "umbrella",
+    "guitar",
+    "mic",
+    "sword",
+    "wand",
+    "staff",
+    "hammer",
+    "wrench",
+    "brush",
+    "magnifier",
+    "camera",
+    "bag",
+    "briefcase",
+    "suitcase",
+    "basket",
+    "bucket",
+    "plate",
+    "cookiePlate",
+    "pizza",
+    "burger",
+    "icecream",
+    "donut",
+    "apple",
+    "banana",
+    "popcorn",
+    "pan",
+    "spoon",
+    "knife",
+    "trophy",
+    "controller",
+    "remote",
+    "key",
+    "money",
+    "moneyBag",
+    "flashlight",
+    "torch",
+    "shield",
+    "sign",
+    "laptop",
+    "baby",
+    "mug",
+    "heart",
+    "bone"
+   ]
+  },
+  "expression": {
+   "enum": [
+    "neutral",
+    "content",
+    "happy",
+    "joyful",
+    "laughing",
+    "grin",
+    "excited",
+    "proud",
+    "relieved",
+    "grateful",
+    "hopeful",
+    "playful",
+    "amused",
+    "dreamy",
+    "serene",
+    "triumphant",
+    "inLove",
+    "flirty",
+    "kiss",
+    "shy",
+    "touched",
+    "sad",
+    "disappointed",
+    "crying",
+    "sobbing",
+    "heartbroken",
+    "lonely",
+    "pleading",
+    "guilty",
+    "regret",
+    "annoyed",
+    "angry",
+    "furious",
+    "grumpy",
+    "frustrated",
+    "jealous",
+    "determined",
+    "evil",
+    "smug",
+    "contempt",
+    "worried",
+    "nervous",
+    "scared",
+    "terrified",
+    "panicked",
+    "embarrassed",
+    "surprised",
+    "shocked",
+    "amazed",
+    "speechless",
+    "dumbfounded",
+    "disgusted",
+    "sick",
+    "sour",
+    "skeptical",
+    "unimpressed",
+    "thinking",
+    "confused",
+    "curious",
+    "suspicious",
+    "focused",
+    "inspired",
+    "bored",
+    "sarcastic",
+    "innocent",
+    "tired",
+    "sleepy",
+    "asleep",
+    "dizzy",
+    "hurt",
+    "knockedOut",
+    "hungry",
+    "delicious",
+    "eating",
+    "cold",
+    "hot",
+    "talking",
+    "shouting",
+    "whispering",
+    "singing",
+    "whistling",
+    "crazy"
+   ]
+  },
+  "pose": {
+   "enum": [
+    "standing",
+    "relax",
+    "handsInPockets",
+    "handsOnHips",
+    "handOnHip",
+    "armsCrossed",
+    "handsBehind",
+    "handsTogether",
+    "lean",
+    "walk",
+    "stretch",
+    "explaining",
+    "openArms",
+    "shrug",
+    "pointing",
+    "pointUp",
+    "pointSelf",
+    "accuse",
+    "wave",
+    "stop",
+    "whisper",
+    "megaphone",
+    "offer",
+    "cheer",
+    "jump",
+    "laugh",
+    "peace",
+    "thumbsUp",
+    "fistUp",
+    "dance",
+    "clap",
+    "highFive",
+    "bow",
+    "handsOnHeart",
+    "prayer",
+    "shy",
+    "handOnCheek",
+    "hug",
+    "hugSelf",
+    "slump",
+    "handsOnHead",
+    "despair",
+    "facepalm",
+    "headInHands",
+    "fists",
+    "rage",
+    "scheming",
+    "straightPunch",
+    "punch",
+    "kick",
+    "recoil",
+    "scream",
+    "handsOnFace",
+    "panic",
+    "surprised",
+    "hide",
+    "thinking",
+    "handOnChin",
+    "scratchHead",
+    "handBehindHead",
+    "idea",
+    "salute",
+    "meditate",
+    "run",
+    "sneak",
+    "fly",
+    "fall",
+    "climb",
+    "push",
+    "throw",
+    "kneel",
+    "superhero",
+    "dizzy",
+    "holdStomach",
+    "sing",
+    "sit",
+    "sitFloor",
+    "sitRelax",
+    "lieDown",
+    "sleep",
+    "phone",
+    "reading",
+    "typing",
+    "carry",
+    "hold",
+    "holdUp",
+    "drink",
+    "dig",
+    "cook",
+    "selfie",
+    "ride"
+   ]
+  },
+  "hand": {
+   "enum": [
+    "relaxed",
+    "open",
+    "palm",
+    "flat",
+    "stop",
+    "fist",
+    "grip",
+    "point",
+    "thumbUp",
+    "peace",
+    "rock",
+    "ok",
+    "claw",
+    "none"
+   ]
+  },
+  "holding": {
+   "enum": [
+    "phone",
+    "cup",
+    "coffee",
+    "glass",
+    "book",
+    "newspaper",
+    "letter",
+    "paper",
+    "flower",
+    "bouquet",
+    "gift",
+    "balloon",
+    "umbrella",
+    "guitar",
+    "mic",
+    "sword",
+    "wand",
+    "staff",
+    "hammer",
+    "wrench",
+    "brush",
+    "magnifier",
+    "camera",
+    "bag",
+    "briefcase",
+    "suitcase",
+    "basket",
+    "bucket",
+    "plate",
+    "cookiePlate",
+    "pizza",
+    "burger",
+    "icecream",
+    "cake",
+    "donut",
+    "apple",
+    "banana",
+    "popcorn",
+    "pan",
+    "spoon",
+    "knife",
+    "ball",
+    "soccerBall",
+    "trophy",
+    "controller",
+    "remote",
+    "key",
+    "money",
+    "moneyBag",
+    "flashlight",
+    "torch",
+    "shield",
+    "sign",
+    "laptop",
+    "box",
+    "baby",
+    "mug",
+    "heart",
+    "bone",
+    "bomb"
+   ]
+  },
+  "balloon": {
+   "enum": [
+    "speech",
+    "shout",
+    "whisper",
+    "thought",
+    "electric",
+    "sing",
+    "weak",
+    "cold"
+   ]
+  },
+  "facing": {
+   "enum": [
+    "left",
+    "right",
+    "front",
+    "back"
+   ]
+  },
+  "preset": {
+   "enum": [
+    "doctor",
+    "nurse",
+    "chef",
+    "police",
+    "teacher",
+    "office",
+    "boss",
+    "superhero",
+    "villain",
+    "detective",
+    "wizard",
+    "witch",
+    "knight",
+    "king",
+    "queen",
+    "princess",
+    "pirate",
+    "astronaut",
+    "viking",
+    "ninja",
+    "cowboy",
+    "cangaceiro",
+    "farmer",
+    "builder",
+    "mechanic",
+    "scientist",
+    "artist",
+    "athlete",
+    "gamer",
+    "punk",
+    "grandma",
+    "grandpa",
+    "student",
+    "kid",
+    "baby",
+    "santa"
+   ]
+  },
+  "species": {
+   "enum": [
+    "human",
+    "elf",
+    "vampire",
+    "zombie",
+    "ogre",
+    "cat",
+    "tiger",
+    "lion",
+    "dog",
+    "wolf",
+    "fox",
+    "bear",
+    "panda",
+    "rabbit",
+    "mouse",
+    "pig",
+    "cow",
+    "monkey",
+    "frog",
+    "duck",
+    "penguin",
+    "owl",
+    "robot",
+    "alien",
+    "monster",
+    "dragon",
+    "skeleton",
+    "ghost"
+   ]
+  },
+  "sex": {
+   "enum": [
+    "female",
+    "male",
+    "neutral"
+   ]
+  },
+  "age": {
+   "enum": [
+    "baby",
+    "child",
+    "teen",
+    "adult",
+    "elder"
+   ]
+  },
+  "build": {
+   "enum": [
+    "slim",
+    "average",
+    "athletic",
+    "strong",
+    "round",
+    "curvy",
+    "heavy"
+   ]
+  },
+  "height": {
+   "enum": [
+    "short",
+    "average",
+    "tall"
+   ]
+  },
+  "face": {
+   "enum": [
+    "round",
+    "oval",
+    "square",
+    "long",
+    "heart",
+    "pear",
+    "diamond",
+    "jaw",
+    "wide"
+   ]
+  },
+  "ears": {
+   "enum": [
+    "small",
+    "normal",
+    "big"
+   ]
+  },
+  "hairStyle": {
+   "enum": [
+    "bald",
+    "buzz",
+    "short",
+    "sidePart",
+    "quiff",
+    "pompadour",
+    "slick",
+    "spiky",
+    "shonen",
+    "messy",
+    "floppy",
+    "curly",
+    "afro",
+    "bowl",
+    "pixie",
+    "bob",
+    "lob",
+    "long",
+    "hime",
+    "wavy",
+    "longCurly",
+    "ponytail",
+    "highPonytail",
+    "bun",
+    "topknot",
+    "twinBuns",
+    "pigtails",
+    "braids",
+    "sideBraid",
+    "dreads",
+    "mohawk",
+    "undercut",
+    "mullet",
+    "receding",
+    "horseshoe",
+    "combover"
+   ]
+  },
+  "eyeShape": {
+   "enum": [
+    "round",
+    "almond",
+    "narrow",
+    "big",
+    "sleepy",
+    "small",
+    "upturned",
+    "downturned",
+    "hooded"
+   ]
+  },
+  "eyeSpacing": {
+   "enum": [
+    "close",
+    "normal",
+    "wide"
+   ]
+  },
+  "brows": {
+   "enum": [
+    "none",
+    "thin",
+    "normal",
+    "thick",
+    "bushy"
+   ]
+  },
+  "nose": {
+   "enum": [
+    "small",
+    "round",
+    "pointed",
+    "long",
+    "hooked",
+    "wide",
+    "broad"
+   ]
+  },
+  "lips": {
+   "enum": [
+    "normal",
+    "full"
+   ]
+  },
+  "facialHair": {
+   "enum": [
+    "none",
+    "stubble",
+    "moustache",
+    "handlebar",
+    "goatee",
+    "beard",
+    "fullBeard",
+    "longBeard",
+    "sideburns",
+    "soulPatch"
+   ]
+  },
+  "glasses": {
+   "enum": [
+    "none",
+    "round",
+    "square",
+    "cat",
+    "half",
+    "sun",
+    "heart",
+    "star",
+    "monocle",
+    "goggles",
+    "eyepatch",
+    "3d"
+   ]
+  },
+  "hat": {
+   "enum": [
+    "none",
+    "cap",
+    "capBack",
+    "beanie",
+    "fedora",
+    "topHat",
+    "cowboy",
+    "straw",
+    "crown",
+    "tiara",
+    "wizard",
+    "chef",
+    "party",
+    "santa",
+    "helmet",
+    "hardHat",
+    "beret",
+    "pirate",
+    "police",
+    "graduation",
+    "viking",
+    "headphones",
+    "headband",
+    "bow",
+    "flower",
+    "hijab",
+    "turban",
+    "bandana",
+    "nightcap",
+    "halo",
+    "horns",
+    "space",
+    "cangaceiro"
+   ]
+  },
+  "mask": {
+   "enum": [
+    "none",
+    "hero",
+    "medical"
+   ]
+  },
+  "marks": {
+   "enum": [
+    "freckles",
+    "mole",
+    "scar",
+    "rosy"
+   ]
+  },
+  "top": {
+   "enum": [
+    "tshirt",
+    "tank",
+    "polo",
+    "shirt",
+    "blouse",
+    "sweater",
+    "turtleneck",
+    "hoodie",
+    "jacket",
+    "leather",
+    "suit",
+    "vest",
+    "dress",
+    "gown",
+    "overalls",
+    "labcoat",
+    "scrubs",
+    "coat",
+    "robe",
+    "kimono",
+    "gi",
+    "super",
+    "armor",
+    "space",
+    "jersey",
+    "apron",
+    "none"
+   ]
+  },
+  "bottom": {
+   "enum": [
+    "pants",
+    "jeans",
+    "wide",
+    "leggings",
+    "shorts",
+    "skirt",
+    "midi",
+    "longSkirt",
+    "briefs",
+    "none"
+   ]
+  },
+  "shoes": {
+   "enum": [
+    "sneakers",
+    "shoes",
+    "boots",
+    "heels",
+    "sandals",
+    "barefoot"
+   ]
+  },
+  "pattern": {
+   "enum": [
+    "plain",
+    "stripes",
+    "vertical",
+    "dots",
+    "plaid",
+    "checks",
+    "floral",
+    "stars",
+    "hearts",
+    "camo"
+   ]
+  },
+  "emblem": {
+   "enum": [
+    "star",
+    "heart",
+    "bolt",
+    "circle",
+    "smile",
+    "skull"
+   ]
+  }
+ }
+}

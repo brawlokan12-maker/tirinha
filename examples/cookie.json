@@ -1,0 +1,31 @@
+{
+  "format": "square",
+  "characters": [
+    {
+      "id": "mel",
+      "species": "cat",
+      "outfit": { "top": "sweater", "topColor": "red" }
+    },
+    {
+      "id": "tom",
+      "species": "fox",
+      "outfit": { "top": "hoodie", "topColor": "teal" }
+    }
+  ],
+  "panels": [
+    {
+      "scene": "kitchen",
+      "time": "morning",
+      "shot": "medium",
+      "spacing": 70,
+      "characters": [
+        { "id": "mel", "face": "suspicious", "pose": "handsOnHips" },
+        { "id": "tom", "face": "sarcastic", "pose": "shrug" }
+      ],
+      "dialogue": [
+        { "speaker": "mel", "text": "Who ate the last cookie?" },
+        { "speaker": "tom", "text": "I am **investigating**." }
+      ]
+    }
+  ]
+}

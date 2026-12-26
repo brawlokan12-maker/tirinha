@@ -1,0 +1,162 @@
+{
+ "version": 1,
+ "title": "Segunda-feira",
+ "style": "classic",
+ "format": "strip",
+ "characters": [
+  {
+   "id": "pai",
+   "name": "Beto",
+   "sex": "male",
+   "age": "adult",
+   "build": "round",
+   "height": "tall",
+   "skin": "tan",
+   "hair": {
+    "style": "receding",
+    "color": "darkBrown"
+   },
+   "brows": "bushy",
+   "nose": "broad",
+   "face": "pear",
+   "facialHair": "moustache",
+   "outfit": {
+    "top": "tank",
+    "topColor": "white",
+    "bottom": "shorts",
+    "bottomColor": "blue",
+    "shoes": "sandals"
+   }
+  },
+  {
+   "id": "bia",
+   "name": "Bia",
+   "sex": "female",
+   "age": "child",
+   "build": "slim",
+   "skin": "tan",
+   "hair": {
+    "style": "pigtails",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "brown",
+    "shape": "big"
+   },
+   "face": "round",
+   "outfit": {
+    "top": "tshirt",
+    "topColor": "yellow",
+    "emblem": "star",
+    "bottom": "skirt",
+    "bottomColor": "red",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "livingRoom",
+   "time": "morning",
+   "shot": "full",
+   "caption": "Segunda-feira, 7h",
+   "characters": [
+    {
+     "id": "pai",
+     "face": "determined",
+     "pose": "sitRelax"
+    },
+    {
+     "id": "bia",
+     "face": "curious",
+     "pose": "handsBehind"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "pai",
+     "text": "No três, eu levanto. Um... dois...",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "sofa",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "backdrop": "red",
+   "characters": [
+    {
+     "id": "pai",
+     "face": {
+      "name": "frustrated",
+      "intensity": 1.4
+     },
+     "pose": "fists"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "pai",
+     "text": "**TRÊS!**",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "pai",
+     "face": "speechless",
+     "pose": "sitRelax"
+    },
+    {
+     "id": "bia",
+     "face": "unimpressed",
+     "pose": "armsCrossed"
+    }
+   ],
+   "objects": [
+    {
+     "name": "sofa",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "skeptical",
+     "pose": "handsOnHips"
+    },
+    {
+     "id": "pai",
+     "face": "innocent",
+     "pose": "shrug"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bia",
+     "text": "Pai, você não levantou.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "pai",
+     "text": "Era o três de **terça**.",
+     "kind": "speech"
+    }
+   ]
+  }
+ ]
+}

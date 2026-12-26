@@ -1,0 +1,13 @@
+{
+  "version": 1, "title": "The good boy", "style": "classic", "format": "page",
+  "characters": [
+    {"id": "maya", "name": "Maya", "sex": "female", "skin": "brown", "hair": {"style": "afro", "color": "black"}, "eyes": {"color": "hazel"}, "outfit": {"top": "sweater", "topColor": "yellow", "bottom": "jeans", "bottomColor": "navy"}, "earrings": true, "accent": "coral"},
+    {"id": "tom", "name": "Tom", "sex": "male", "skin": "light", "build": "round", "hair": {"style": "receding", "color": "ginger"}, "facialHair": "beard", "glasses": "square", "outfit": {"top": "polo", "topColor": "teal", "bottom": "shorts", "bottomColor": "khaki"}}
+  ],
+  "panels": [
+    {"scene": "park", "shot": "full", "caption": "Sunday morning", "characters": [{"id": "maya", "face": "proud", "pose": "handsOnHips"}, {"id": "tom", "face": "skeptical", "pose": "armsCrossed"}], "objects": [{"name": "dog", "x": 0.5}], "dialogue": [{"speaker": "maya", "text": "I trained my dog to bring me the newspaper."}]},
+    {"shot": "medium", "characters": [{"id": "tom", "face": "unimpressed", "pose": "shrug", "facing": "left"}], "dialogue": [{"speaker": "tom", "text": "Lots of dogs do that. What is so special?"}]},
+    {"shot": "close", "backdrop": "yellow", "effects": ["rays"], "characters": [{"id": "maya", "face": "triumphant", "pose": "pointUp"}], "dialogue": [{"speaker": "maya", "text": "I never subscribed to one!", "kind": "shout"}]},
+    {"size": "wide", "scene": "street", "shot": "medium", "caption": "Meanwhile, next door", "characters": [{"id": "tom", "face": {"angry": 0.7, "crying": 0.3}, "pose": "phone", "holding": "phone"}], "dialogue": [{"speaker": "tom", "text": "Hello? My newspaper is missing **again**."}]}
+  ]
+}

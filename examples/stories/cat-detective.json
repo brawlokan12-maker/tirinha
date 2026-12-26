@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "title": "O Último Pão de Queijo",
+ "style": "noir",
+ "format": "page",
+ "characters": [
+  {
+   "id": "bigode",
+   "name": "Detetive Bigode",
+   "species": "cat",
+   "preset": "detective",
+   "build": "slim",
+   "height": "average",
+   "hat": "fedora",
+   "eyes": {
+    "color": "amber",
+    "shape": "narrow"
+   },
+   "outfit": {
+    "top": "coat",
+    "topColor": "khaki"
+   }
+  },
+  {
+   "id": "vovo",
+   "name": "Vovó Zefa",
+   "preset": "grandma",
+   "sex": "female",
+   "age": "elder",
+   "build": "round",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "white"
+   },
+   "glasses": "round",
+   "outfit": {
+    "top": "robe",
+    "topColor": "lavender",
+    "pattern": "floral"
+   }
+  },
+  {
+   "id": "rex",
+   "name": "Rex",
+   "species": "dog",
+   "build": "heavy",
+   "height": "tall",
+   "outfit": {
+    "top": "tank",
+    "topColor": "white",
+    "bottom": "shorts",
+    "bottomColor": "navy"
+   }
+  },
+  {
+   "id": "tico",
+   "name": "Tico",
+   "species": "mouse",
+   "build": "slim",
+   "height": "short",
+   "hat": "beanie",
+   "outfit": {
+    "top": "sweater",
+    "topColor": "burgundy",
+    "pattern": "stripes"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "kitchen",
+   "time": "night",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Três da manhã. A cidade dorme. O crime, não.",
+   "characters": [
+    {
+     "id": "vovo",
+     "face": "heartbroken",
+     "pose": "despair"
+    },
+    {
+     "id": "bigode",
+     "face": "determined",
+     "pose": "handsInPockets"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "vovo",
+     "text": "Comeram o último **pão de queijo**!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "bigode",
+     "text": "Ninguém sai desta casa.",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "table",
+     "x": "center"
+    }
+   ]
+  },
+  {
+   "scene": "livingRoom",
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "bigode",
+     "face": "suspicious",
+     "pose": "accuse"
+    },
+    {
+     "id": "rex",
+     "face": "panicked",
+     "pose": "stop"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bigode",
+     "text": "Onde você estava à meia-noite, Rex?",
+     "kind": "speech"
+    },
+    {
+     "speaker": "rex",
+     "text": "Latindo pro portão! A rua toda ouviu!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "knee",
+   "backdrop": "dark",
+   "characters": [
+    {
+     "id": "bigode",
+     "face": "smug",
+     "pose": "lean"
+    },
+    {
+     "id": "tico",
+     "face": "embarrassed",
+     "pose": "holdStomach"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bigode",
+     "text": "Um rato. Um queijo. Fácil demais.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "tico",
+     "text": "Doutor, eu tenho intolerância à **lactose**.",
+     "kind": "weak"
+    }
+   ]
+  },
+  {
+   "scene": "bedroom",
+   "shot": "full",
+   "caption": "As migalhas nunca mentem.",
+   "characters": [
+    {
+     "id": "bigode",
+     "face": "curious",
+     "pose": "sneak",
+     "holding": "magnifier"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bigode",
+     "text": "A trilha termina aqui... na **minha** cama?",
+     "kind": "thought"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bed",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "extreme",
+   "backdrop": "black",
+   "characters": [
+    {
+     "id": "bigode",
+     "face": "speechless"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "scene": "kitchen",
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "vovo",
+     "face": "unimpressed",
+     "pose": "offer",
+     "holding": "phone"
+    },
+    {
+     "id": "bigode",
+     "face": "innocent",
+     "pose": "pointing",
+     "facing": "right"
+    },
+    {
+     "id": "tico",
+     "face": "shocked",
+     "pose": "recoil"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "vovo",
+     "text": "A câmera filmou tudo. Você é **sonâmbulo**, Bigode.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "bigode",
+     "text": "Caso encerrado. Foi o rato.",
+     "kind": "speech"
+    }
+   ]
+  }
+ ]
+}

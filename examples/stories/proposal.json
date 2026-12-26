@@ -1,0 +1,277 @@
+{
+ "version": 1,
+ "title": "O Pedido",
+ "style": "classic",
+ "format": "page",
+ "characters": [
+  {
+   "id": "caio",
+   "name": "Caio",
+   "sex": "male",
+   "age": "adult",
+   "build": "slim",
+   "height": "tall",
+   "skin": "tan",
+   "hair": {
+    "style": "messy",
+    "color": "darkBrown"
+   },
+   "eyes": {
+    "color": "brown",
+    "shape": "round"
+   },
+   "brows": "thick",
+   "nose": "long",
+   "face": "long",
+   "glasses": "round",
+   "outfit": {
+    "top": "suit",
+    "topColor": "blue",
+    "bottom": "pants",
+    "bottomColor": "navy",
+    "shoes": "shoes"
+   }
+  },
+  {
+   "id": "bia",
+   "name": "Bia",
+   "sex": "female",
+   "age": "adult",
+   "build": "curvy",
+   "height": "average",
+   "skin": "brown",
+   "hair": {
+    "style": "longCurly",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "hazel",
+    "shape": "almond"
+   },
+   "nose": "round",
+   "face": "heart",
+   "lips": {
+    "color": "red"
+   },
+   "marks": [
+    "freckles"
+   ],
+   "outfit": {
+    "top": "dress",
+    "topColor": "yellow",
+    "pattern": "dots",
+    "shoes": "heels"
+   }
+  },
+  {
+   "id": "garcom",
+   "name": "Garçom",
+   "sex": "male",
+   "age": "adult",
+   "build": "round",
+   "height": "short",
+   "skin": "light",
+   "hair": {
+    "style": "horseshoe",
+    "color": "gray"
+   },
+   "brows": "bushy",
+   "nose": "wide",
+   "face": "round",
+   "facialHair": "handlebar",
+   "outfit": {
+    "top": "apron",
+    "topColor": "burgundy",
+    "bottom": "pants",
+    "bottomColor": "black",
+    "shoes": "shoes"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "cafe",
+   "time": "sunset",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Sexta, no café do primeiro encontro",
+   "characters": [
+    {
+     "id": "caio",
+     "face": "nervous",
+     "pose": "handsTogether"
+    },
+    {
+     "id": "bia",
+     "face": "curious",
+     "pose": "handOnCheek"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "caio",
+     "text": "Calma. O anel está dentro do bolo.",
+     "kind": "thought"
+    },
+    {
+     "speaker": "bia",
+     "text": "Amor, por que você está suando?",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "table",
+     "x": "center"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "garcom",
+     "face": "proud",
+     "pose": "offer",
+     "holding": "coffee"
+    },
+    {
+     "id": "caio",
+     "face": "worried",
+     "pose": "whisper"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "garcom",
+     "text": "Seu cafezinho!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "caio",
+     "text": "E o **bolo**?",
+     "kind": "whisper"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "caio",
+     "face": "hopeful",
+     "pose": "kneel"
+    },
+    {
+     "id": "bia",
+     "face": "touched",
+     "pose": "handsOnHeart"
+    },
+    {
+     "id": "garcom",
+     "face": "innocent",
+     "pose": "offer",
+     "holding": "paper"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "caio",
+     "text": "Bia, você quer...",
+     "kind": "speech"
+    },
+    {
+     "speaker": "garcom",
+     "text": "...a **conta**?",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "backdrop": "red",
+   "effects": [
+    "focus"
+   ],
+   "characters": [
+    {
+     "id": "caio",
+     "face": "panicked",
+     "pose": "handsOnHeart"
+    },
+    {
+     "id": "garcom",
+     "face": "confused",
+     "pose": "scratchHead"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "caio",
+     "text": "Cadê o bolo com o **anel**?!",
+     "kind": "shout"
+    },
+    {
+     "speaker": "garcom",
+     "text": "Anel? Achei que era uma castanha.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "size": "small",
+   "characters": [
+    {
+     "id": "garcom",
+     "face": "speechless",
+     "pose": "holdStomach"
+    }
+   ],
+   "sfx": [
+    "GLUP"
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "caio",
+     "face": "embarrassed",
+     "pose": "shrug"
+    },
+    {
+     "id": "bia",
+     "face": "laughing",
+     "pose": "openArms"
+    },
+    {
+     "id": "garcom",
+     "face": "guilty",
+     "pose": "pointUp"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "caio",
+     "text": "E agora, Bia?",
+     "kind": "weak"
+    },
+    {
+     "speaker": "bia",
+     "text": "Agora eu **aceito**, bobo!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "garcom",
+     "text": "E o anel eu devolvo... amanhã.",
+     "kind": "speech"
+    }
+   ],
+   "effects": [
+    "hearts"
+   ]
+  }
+ ]
+}

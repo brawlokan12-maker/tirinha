@@ -1,0 +1,26 @@
+name: Something does not work
+description: An error, a wrong type, or a function that does not do what the docs say
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to see it
+      description: The code or the command, and the JSON if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happens, and what you expected
+      description: Paste the whole error message.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Version of tirinha, and of Node or the browser
+      placeholder: tirinha 0.1.0, Node 22, macOS
+    validations:
+      required: true

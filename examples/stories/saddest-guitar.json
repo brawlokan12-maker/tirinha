@@ -1,0 +1,191 @@
+{
+ "version": 1,
+ "title": "The Saddest Guitar in Town",
+ "style": "rubberhose",
+ "format": "page",
+ "characters": [
+  {
+   "id": "blue",
+   "name": "Blue",
+   "species": "dog",
+   "sex": "male",
+   "age": "adult",
+   "build": "slim",
+   "height": "tall",
+   "hat": "fedora",
+   "outfit": {
+    "top": "vest",
+    "topColor": "navy",
+    "bottom": "pants",
+    "bottomColor": "gray",
+    "shoes": "shoes"
+   }
+  },
+  {
+   "id": "dot",
+   "name": "Dot",
+   "species": "duck",
+   "sex": "female",
+   "age": "adult",
+   "build": "round",
+   "height": "short",
+   "hat": "bow",
+   "outfit": {
+    "top": "dress",
+    "topColor": "yellow",
+    "pattern": "dots",
+    "shoes": "boots"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "park",
+   "time": "sunset",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Day 412 of trying to play one happy song.",
+   "characters": [
+    {
+     "id": "blue",
+     "face": "disappointed",
+     "pose": "sing",
+     "holding": "guitar"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "blue",
+     "text": "Oh, happy birthday... you're one year closer to the end...",
+     "kind": "sing"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bench",
+     "x": "left"
+    },
+    {
+     "name": "bucket",
+     "x": "right"
+    },
+    {
+     "name": "tree",
+     "x": "right",
+     "back": true
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "blue",
+     "face": "guilty",
+     "pose": "hold",
+     "holding": "guitar"
+    },
+    {
+     "id": "dot",
+     "face": "joyful",
+     "pose": "clap"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "blue",
+     "text": "Sorry. This guitar only plays sad songs.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "dot",
+     "text": "Lucky you! I can't be sad. Let me try!",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "large",
+   "backdrop": "yellow",
+   "characters": [
+    {
+     "id": "blue",
+     "face": "amazed",
+     "pose": "surprised"
+    },
+    {
+     "id": "dot",
+     "face": "excited",
+     "pose": "sing",
+     "holding": "guitar"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "dot",
+     "text": "Sunshine! Puddles! **Free bread!**",
+     "kind": "sing"
+    }
+   ],
+   "effects": [
+    "rays"
+   ],
+   "sfx": [
+    "TWANG!"
+   ]
+  },
+  {
+   "shot": "close",
+   "backdrop": "blue",
+   "characters": [
+    {
+     "id": "blue",
+     "face": "hopeful"
+    },
+    {
+     "id": "dot",
+     "face": "speechless"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "blue",
+     "face": "laughing",
+     "pose": "laugh"
+    },
+    {
+     "id": "dot",
+     "face": "sobbing",
+     "pose": "despair"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "dot",
+     "text": "The bread... it always **ENDS!**",
+     "kind": "shout"
+    },
+    {
+     "speaker": "blue",
+     "text": "Finally! Somebody to sing with!",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "guitar",
+     "x": "center"
+    },
+    {
+     "name": "puddle",
+     "x": "right"
+    }
+   ]
+  }
+ ]
+}

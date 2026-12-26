@@ -1,0 +1,276 @@
+{
+ "version": 1,
+ "title": "A Vez da Louça",
+ "style": "clearline",
+ "format": "page",
+ "characters": [
+  {
+   "id": "bia",
+   "name": "Bia",
+   "preset": "astronaut",
+   "sex": "female",
+   "age": "adult",
+   "build": "slim",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "twinBuns",
+    "color": "black"
+   },
+   "hat": "none",
+   "brows": "thick",
+   "face": "heart",
+   "outfit": {
+    "top": "space",
+    "topColor": "orange",
+    "bottomColor": "orange",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "caio",
+   "name": "Caio",
+   "preset": "astronaut",
+   "sex": "male",
+   "age": "adult",
+   "build": "strong",
+   "height": "tall",
+   "skin": "light",
+   "hair": {
+    "style": "quiff",
+    "color": "ginger"
+   },
+   "hat": "none",
+   "facialHair": "moustache",
+   "face": "jaw",
+   "outfit": {
+    "top": "space",
+    "topColor": "white",
+    "bottomColor": "white",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "zub",
+   "name": "Zub",
+   "species": "alien",
+   "sex": "neutral",
+   "build": "round",
+   "height": "short",
+   "skin": "green"
+  }
+ ],
+ "panels": [
+  {
+   "scene": "space",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Dia 212 da missão. A 400 milhões de km da Terra.",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "annoyed",
+     "pose": "pointing"
+    },
+    {
+     "id": "caio",
+     "face": "innocent",
+     "pose": "handsBehind"
+    },
+    {
+     "id": "zub",
+     "face": "curious",
+     "pose": "standing"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bia",
+     "text": "Caio, a louça. É a **sua** vez.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "caio",
+     "text": "Minha? Eu lavei ontem!",
+     "kind": "speech"
+    }
+   ],
+   "objects": [
+    {
+     "name": "rocket",
+     "x": "right",
+     "back": true
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "skeptical",
+     "pose": "armsCrossed"
+    },
+    {
+     "id": "caio",
+     "face": "proud",
+     "pose": "explaining"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bia",
+     "text": "Você lavou **uma** colher.",
+     "kind": "speech"
+    },
+    {
+     "speaker": "caio",
+     "text": "Uma colher muito difícil.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "zub",
+     "face": "thinking",
+     "pose": "handOnChin"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "zub",
+     "text": "Deve ser um ritual de guerra.",
+     "kind": "thought"
+    }
+   ]
+  },
+  {
+   "shot": "knee",
+   "size": "large",
+   "border": "jagged",
+   "backdrop": "red",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "furious",
+     "pose": "accuse"
+    },
+    {
+     "id": "caio",
+     "face": {
+      "angry": 0.7,
+      "panicked": 0.3
+     },
+     "pose": "holdUp",
+     "holding": "pan"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bia",
+     "text": "Tem mofo **evoluindo** nessa panela!",
+     "kind": "shout"
+    },
+    {
+     "speaker": "caio",
+     "text": "Então é ciência! Não posso lavar!",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "surprised",
+     "pose": "standing"
+    },
+    {
+     "id": "zub",
+     "face": "serene",
+     "pose": "offer"
+    },
+    {
+     "id": "caio",
+     "face": "confused",
+     "pose": "scratchHead"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "zub",
+     "text": "Humanos, eu resolvo.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "speechless",
+     "pose": "relax"
+    },
+    {
+     "id": "zub",
+     "face": "delicious",
+     "pose": "holdStomach"
+    },
+    {
+     "id": "caio",
+     "face": "dumbfounded",
+     "pose": "relax"
+    }
+   ],
+   "sfx": [
+    "NHAC!"
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "bia",
+     "face": "worried",
+     "pose": "handsOnHead"
+    },
+    {
+     "id": "zub",
+     "face": "happy",
+     "pose": "openArms"
+    },
+    {
+     "id": "caio",
+     "face": "triumphant",
+     "pose": "cheer"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bia",
+     "text": "Ele comeu **todos** os pratos!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "caio",
+     "text": "Amanhã é a vez dele de novo!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "zub",
+     "text": "E o jantar, quem lava?",
+     "kind": "speech"
+    }
+   ]
+  }
+ ]
+}

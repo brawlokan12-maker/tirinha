@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "language": "pt-BR",
+  "title": "A última luz",
+  "style": "classic",
+  "format": "square",
+  "characters": [
+    {
+      "id": "luz",
+      "sex": "female",
+      "skin": "tan",
+      "face": "heart",
+      "hair": { "style": "bob", "color": "black" },
+      "eyes": { "shape": "almond", "color": "green" },
+      "marks": ["freckles"],
+      "earrings": true,
+      "outfit": { "top": "hoodie", "topColor": "#e94a30", "bottom": "jeans", "bottomColor": "#24203d", "shoes": "boots" }
+    },
+    {
+      "id": "rui",
+      "sex": "male",
+      "skin": "brown",
+      "face": "jaw",
+      "build": "athletic",
+      "hair": { "style": "curly", "color": "black" },
+      "brows": "thick",
+      "outfit": { "top": "tshirt", "topColor": "#f9cd69", "bottom": "pants", "bottomColor": "#203348" }
+    }
+  ],
+  "panels": [
+    {
+      "scene": "rooftop",
+      "time": "sunset",
+      "shot": "wide",
+      "characters": [
+        { "id": "luz", "pose": "pointing", "yaw": 1, "face": "hopeful" },
+        { "id": "rui", "pose": "handsInPockets", "face": "curious" }
+      ],
+      "dialogue": [{ "speaker": "luz", "text": "Olha o último andar." }]
+    },
+    {
+      "shot": "close",
+      "characters": [{ "id": "rui", "face": "worried", "yaw": 1, "facing": "left" }],
+      "dialogue": [{ "speaker": "rui", "text": "Mas o prédio está vazio." }]
+    },
+    {
+      "shot": "close",
+      "characters": [{ "id": "luz", "face": "smug", "pose": "handOnHip" }],
+      "dialogue": [{ "speaker": "luz", "text": "Espera." }]
+    },
+    {
+      "shot": "wide",
+      "time": "night",
+      "spacing": 145,
+      "characters": [
+        { "id": "luz", "facing": "back", "pose": "wave" },
+        { "id": "rui", "facing": "back", "pose": "standing" }
+      ],
+      "dialogue": [{ "speaker": "rui", "text": "Ela voltou!" }]
+    }
+  ]
+}

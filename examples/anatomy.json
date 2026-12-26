@@ -1,0 +1,3 @@
+{"version":1,"title":"Same Ana, new traits","characters":[
+{"id":"ana","name":"Ana","sex":"female","age":"adult","build":"average","skin":"brown","face":"heart","hair":{"style":"curly","color":"black"},"eyes":{"color":"green","shape":"almond"},"brows":"thick","nose":"round","marks":["freckles"],"glasses":"round","outfit":{"top":"hoodie","topColor":"teal","bottom":"jeans","shoes":"boots"}}],
+"panels":[{"scene":"park","shot":"full","characters":[{"id":"ana","face":"happy","pose":"wave"}],"dialogue":[{"speaker":"ana","text":"All of me is JSON!"}]}]}

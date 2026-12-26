@@ -1,0 +1,294 @@
+{
+ "version": 1,
+ "title": "Castelo de Areia",
+ "style": "pop",
+ "format": "page",
+ "characters": [
+  {
+   "id": "osvaldo",
+   "name": "Osvaldo",
+   "sex": "male",
+   "age": "elder",
+   "build": "round",
+   "height": "tall",
+   "skin": "tan",
+   "hair": {
+    "style": "horseshoe",
+    "color": "white"
+   },
+   "brows": "bushy",
+   "nose": "broad",
+   "face": "square",
+   "facialHair": "moustache",
+   "outfit": {
+    "top": "tank",
+    "topColor": "red",
+    "pattern": "stripes",
+    "bottom": "shorts",
+    "bottomColor": "navy",
+    "shoes": "sandals"
+   }
+  },
+  {
+   "id": "nair",
+   "name": "Nair",
+   "sex": "female",
+   "age": "elder",
+   "build": "slim",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "gray"
+   },
+   "face": "heart",
+   "lips": {
+    "color": "red"
+   },
+   "glasses": "cat",
+   "hat": "straw",
+   "outfit": {
+    "top": "dress",
+    "topColor": "purple",
+    "pattern": "floral",
+    "shoes": "sandals"
+   }
+  },
+  {
+   "id": "teo",
+   "name": "Téo",
+   "sex": "male",
+   "age": "child",
+   "build": "slim",
+   "skin": "light",
+   "hair": {
+    "style": "spiky",
+    "color": "ginger"
+   },
+   "marks": [
+    "freckles"
+   ],
+   "outfit": {
+    "top": "tshirt",
+    "topColor": "lime",
+    "emblem": "bolt",
+    "bottom": "shorts",
+    "bottomColor": "orange",
+    "shoes": "barefoot"
+   }
+  },
+  {
+   "id": "duda",
+   "name": "Duda",
+   "sex": "female",
+   "age": "child",
+   "build": "average",
+   "skin": "dark",
+   "hair": {
+    "style": "twinBuns",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "brown",
+    "shape": "big"
+   },
+   "outfit": {
+    "top": "overalls",
+    "topColor": "yellow",
+    "shoes": "barefoot"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "beach",
+   "time": "day",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Domingo, 9h. O desafio.",
+   "characters": [
+    {
+     "id": "osvaldo",
+     "face": "proud",
+     "pose": "handsOnHips"
+    },
+    {
+     "id": "nair",
+     "face": "content",
+     "pose": "handsBehind"
+    },
+    {
+     "id": "duda",
+     "face": "determined",
+     "pose": "accuse"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "osvaldo",
+     "text": "Fui engenheiro por **quarenta anos**, menina."
+    },
+    {
+     "speaker": "duda",
+     "text": "Castelo que cair paga o sorvete!"
+    }
+   ],
+   "objects": [
+    {
+     "name": "umbrella",
+     "x": "left",
+     "back": true
+    },
+    {
+     "name": "bucket",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "teo",
+     "face": "curious",
+     "pose": "scratchHead"
+    },
+    {
+     "id": "duda",
+     "face": "smug",
+     "pose": "whisper"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "teo",
+     "text": "Por que a gente tá tão longe do mar?"
+    },
+    {
+     "speaker": "duda",
+     "text": "Shhh! Deixa o vô descobrir.",
+     "kind": "whisper"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "osvaldo",
+     "face": "focused",
+     "pose": "dig"
+    },
+    {
+     "id": "nair",
+     "face": "innocent",
+     "pose": "phone",
+     "holding": "phone"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "osvaldo",
+     "text": "Falta só a **quinta torre**!"
+    },
+    {
+     "speaker": "nair",
+     "text": "Capricha, meu bem. Sem pressa."
+    }
+   ],
+   "objects": [
+    {
+     "name": "bucket",
+     "x": "left"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "size": "large",
+   "border": "jagged",
+   "backdrop": "blue",
+   "characters": [
+    {
+     "id": "osvaldo",
+     "face": "panicked",
+     "pose": "handsOnHead"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "osvaldo",
+     "text": "A ONDA! **NÃÃÃO!**",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "TCHIBUM!"
+   ]
+  },
+  {
+   "shot": "wide",
+   "characters": [
+    {
+     "id": "osvaldo",
+     "face": "speechless",
+     "pose": "kneel"
+    },
+    {
+     "id": "nair",
+     "face": "serene",
+     "pose": "handsTogether"
+    }
+   ],
+   "objects": [
+    {
+     "name": "puddle",
+     "x": "left"
+    },
+    {
+     "name": "bucket",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "knee",
+   "size": "wide",
+   "time": "sunset",
+   "caption": "Na conta do engenheiro",
+   "characters": [
+    {
+     "id": "osvaldo",
+     "face": "suspicious",
+     "pose": "hold",
+     "holding": "money"
+    },
+    {
+     "id": "nair",
+     "face": "delicious",
+     "pose": "hold",
+     "holding": "icecream"
+    },
+    {
+     "id": "duda",
+     "face": "laughing",
+     "pose": "holdUp",
+     "holding": "icecream"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "osvaldo",
+     "text": "Nair, você **sabia** da maré?"
+    },
+    {
+     "speaker": "nair",
+     "text": "Desde cedo. Eu só queria o sorvete."
+    }
+   ]
+  }
+ ]
+}

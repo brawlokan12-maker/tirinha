@@ -1,0 +1,234 @@
+{
+ "version": 1,
+ "title": "Buraco Negro",
+ "style": "chalk",
+ "format": "page",
+ "characters": [
+  {
+   "id": "celia",
+   "name": "Professora Célia",
+   "sex": "female",
+   "age": "adult",
+   "build": "slim",
+   "height": "tall",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "black"
+   },
+   "glasses": "round",
+   "brows": "thick",
+   "outfit": {
+    "top": "turtleneck",
+    "topColor": "purple",
+    "bottom": "longSkirt",
+    "bottomColor": "navy",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "duda",
+   "name": "Duda",
+   "sex": "female",
+   "age": "child",
+   "build": "average",
+   "height": "short",
+   "skin": "dark",
+   "hair": {
+    "style": "twinBuns",
+    "color": "black"
+   },
+   "outfit": {
+    "top": "overalls",
+    "topColor": "yellow",
+    "shoes": "sneakers"
+   }
+  },
+  {
+   "id": "beto",
+   "name": "Beto",
+   "sex": "male",
+   "age": "child",
+   "build": "round",
+   "height": "average",
+   "skin": "light",
+   "hair": {
+    "style": "bowl",
+    "color": "ginger"
+   },
+   "marks": [
+    "freckles"
+   ],
+   "outfit": {
+    "top": "tshirt",
+    "topColor": "green",
+    "pattern": "stripes",
+    "bottom": "shorts",
+    "bottomColor": "brown",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "classroom",
+   "time": "day",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Aula de astronomia. Turma completa.",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "excited",
+     "pose": "explaining"
+    },
+    {
+     "id": "duda",
+     "face": "curious",
+     "pose": "sit"
+    },
+    {
+     "id": "beto",
+     "face": "bored",
+     "pose": "handOnCheek"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Um buraco negro engole **tudo** que chega perto."
+    },
+    {
+     "speaker": "beto",
+     "text": "Tudo? Duvido."
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "proud",
+     "pose": "pointUp"
+    },
+    {
+     "id": "duda",
+     "face": "suspicious",
+     "pose": "scratchHead"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Nem a luz escapa!"
+    },
+    {
+     "speaker": "duda",
+     "text": "Professora... cadê o Beto?"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "dreamy",
+     "pose": "handsTogether"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Sem perguntas bobas, Duda. E o melhor: ninguém percebe a hora em que cai."
+    },
+    {
+     "speaker": "duda",
+     "text": "Professoraaa!",
+     "kind": "weak"
+    }
+   ],
+   "sfx": [
+    "VUUUP!"
+   ]
+  },
+  {
+   "shot": "wide",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "speechless",
+     "pose": "standing",
+     "x": "left"
+    }
+   ],
+   "objects": [
+    {
+     "name": "chair",
+     "x": 0.5
+    },
+    {
+     "name": "books",
+     "x": 0.65
+    },
+    {
+     "name": "chair",
+     "x": 0.85
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "border": "jagged",
+   "backdrop": "dark",
+   "characters": [
+    {
+     "id": "celia",
+     "face": "panicked",
+     "pose": "recoil"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celia",
+     "text": "Eu só **desenhei** ele no quadro!",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "scene": "space",
+   "shot": "full",
+   "characters": [
+    {
+     "id": "duda",
+     "face": "joyful",
+     "pose": "fly"
+    },
+    {
+     "id": "beto",
+     "face": "amazed",
+     "pose": "fall"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "beto",
+     "text": "Tá bom, acredito."
+    },
+    {
+     "speaker": "duda",
+     "text": "Professora, vem! Aqui **não tem prova**!"
+    }
+   ],
+   "effects": [
+    "sparkle"
+   ]
+  }
+ ]
+}

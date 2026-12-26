@@ -1,0 +1,23 @@
+name: New art or new feature
+description: A pose, a place, a costume, a species, a style, or something the library should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: The story you want to tell
+      description: What do you want to draw, and what is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: json
+    attributes:
+      label: How it would look in the JSON
+      description: A guess is fine.
+      render: json
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to draw it myself

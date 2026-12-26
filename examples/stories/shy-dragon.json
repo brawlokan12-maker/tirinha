@@ -1,0 +1,241 @@
+{
+ "version": 1,
+ "title": "O Dragão do Coral",
+ "style": "storybook",
+ "format": "page",
+ "characters": [
+  {
+   "id": "fumaca",
+   "name": "Fumaça",
+   "species": "dragon",
+   "age": "teen",
+   "build": "round",
+   "height": "tall",
+   "skin": "#6fbf8f",
+   "eyes": {
+    "color": "amber",
+    "shape": "big"
+   },
+   "outfit": {
+    "top": "none",
+    "bottom": "none",
+    "shoes": "barefoot"
+   }
+  },
+  {
+   "id": "celeste",
+   "name": "Dona Celeste",
+   "sex": "female",
+   "age": "elder",
+   "build": "slim",
+   "height": "short",
+   "skin": "brown",
+   "hair": {
+    "style": "bun",
+    "color": "white"
+   },
+   "glasses": "half",
+   "nose": "pointed",
+   "outfit": {
+    "top": "gown",
+    "topColor": "burgundy",
+    "shoes": "shoes"
+   }
+  },
+  {
+   "id": "tito",
+   "name": "Tito",
+   "sex": "male",
+   "age": "child",
+   "build": "average",
+   "height": "short",
+   "skin": "light",
+   "hair": {
+    "style": "bowl",
+    "color": "ginger"
+   },
+   "marks": [
+    "freckles"
+   ],
+   "outfit": {
+    "top": "robe",
+    "topColor": "sky",
+    "shoes": "sandals"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "castle",
+   "time": "morning",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Dia de teste para o coral do castelo.",
+   "characters": [
+    {
+     "id": "tito",
+     "face": "singing",
+     "pose": "sing"
+    },
+    {
+     "id": "celeste",
+     "face": "focused",
+     "pose": "openArms"
+    },
+    {
+     "id": "fumaca",
+     "face": "shy",
+     "pose": "hide"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "tito",
+     "text": "Lá, lá, lááá!",
+     "kind": "sing"
+    }
+   ],
+   "effects": []
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "celeste",
+     "face": "curious",
+     "pose": "handsOnHips"
+    },
+    {
+     "id": "fumaca",
+     "face": "embarrassed",
+     "pose": "shy"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "celeste",
+     "text": "Veio atacar o castelo?",
+     "kind": "speech"
+    },
+    {
+     "speaker": "fumaca",
+     "text": "Não... vim **cantar**.",
+     "kind": "whisper"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "fumaca",
+     "face": {
+      "nervous": 0.7,
+      "hopeful": 0.3
+     },
+     "pose": "handsTogether"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "fumaca",
+     "text": "E se sair fogo em vez de música?",
+     "kind": "thought"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "large",
+   "border": "jagged",
+   "characters": [
+    {
+     "id": "tito",
+     "face": "shocked",
+     "pose": "recoil"
+    },
+    {
+     "id": "fumaca",
+     "face": "singing",
+     "pose": "sing"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "fumaca",
+     "text": "**LÁÁÁÁ!**",
+     "kind": "shout"
+    }
+   ],
+   "objects": [
+    {
+     "name": "fire",
+     "x": "right"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "FUOOOSH!"
+   ]
+  },
+  {
+   "shot": "medium",
+   "backdrop": "cream",
+   "characters": [
+    {
+     "id": "celeste",
+     "face": "speechless",
+     "pose": "standing"
+    },
+    {
+     "id": "fumaca",
+     "face": "guilty",
+     "pose": "slump"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "time": "night",
+   "caption": "Naquela noite, no concerto",
+   "characters": [
+    {
+     "id": "tito",
+     "face": "joyful",
+     "pose": "cheer"
+    },
+    {
+     "id": "celeste",
+     "face": "proud",
+     "pose": "clap"
+    },
+    {
+     "id": "fumaca",
+     "face": {
+      "touched": 0.5,
+      "happy": 0.5
+     },
+     "pose": "handsOnHeart"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "tito",
+     "text": "Que voz linda!",
+     "kind": "speech"
+    },
+    {
+     "speaker": "celeste",
+     "text": "E é o primeiro inverno em que ninguém no coral passa **frio**!",
+     "kind": "speech"
+    }
+   ],
+   "effects": [
+    "sparkle"
+   ]
+  }
+ ]
+}

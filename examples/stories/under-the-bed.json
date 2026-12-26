@@ -1,0 +1,238 @@
+{
+ "version": 1,
+ "title": "Under the Bed",
+ "style": "chibi",
+ "format": "page",
+ "characters": [
+  {
+   "id": "momo",
+   "name": "Momo",
+   "species": "monster",
+   "age": "child",
+   "build": "round",
+   "height": "average",
+   "skin": "#8f7be0",
+   "eyes": {
+    "color": "amber",
+    "shape": "big"
+   },
+   "hat": "nightcap",
+   "outfit": {
+    "top": "tshirt",
+    "topColor": "sky",
+    "pattern": "stars",
+    "bottom": "shorts",
+    "bottomColor": "navy",
+    "shoes": "barefoot"
+   }
+  },
+  {
+   "id": "mom",
+   "name": "Mom",
+   "species": "monster",
+   "sex": "female",
+   "age": "adult",
+   "build": "heavy",
+   "height": "tall",
+   "skin": "#4fae9b",
+   "eyes": {
+    "color": "green",
+    "shape": "sleepy"
+   },
+   "glasses": "cat",
+   "outfit": {
+    "top": "robe",
+    "topColor": "coral",
+    "pattern": "dots",
+    "shoes": "barefoot"
+   }
+  },
+  {
+   "id": "lily",
+   "name": "Lily",
+   "sex": "female",
+   "age": "child",
+   "build": "slim",
+   "height": "short",
+   "skin": "warm",
+   "hair": {
+    "style": "pigtails",
+    "color": "ginger"
+   },
+   "eyes": {
+    "color": "brown",
+    "shape": "round"
+   },
+   "face": "round",
+   "marks": [
+    "freckles",
+    "rosy"
+   ],
+   "outfit": {
+    "top": "overalls",
+    "topColor": "yellow",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "bedroom",
+   "time": "night",
+   "shot": "full",
+   "size": "wide",
+   "caption": "Bedtime in Monster Town",
+   "characters": [
+    {
+     "id": "momo",
+     "face": "scared",
+     "pose": "megaphone",
+     "facing": "left"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "momo",
+     "text": "Mom! There is a **child** under my bed!",
+     "kind": "shout"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bed",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "momo",
+     "face": "pleading",
+     "pose": "explaining"
+    },
+    {
+     "id": "mom",
+     "face": "tired",
+     "pose": "handOnHip"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "momo",
+     "text": "It had tiny shoes and **sticky hands**!"
+    },
+    {
+     "speaker": "mom",
+     "text": "Sweetie, children are not real."
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "momo",
+     "face": {
+      "worried": 0.6,
+      "nervous": 0.4
+     },
+     "pose": "hugSelf"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "momo",
+     "text": "Not real. Not real. Not re...",
+     "kind": "whisper"
+    }
+   ],
+   "sfx": [
+    "HEE HEE!"
+   ]
+  },
+  {
+   "shot": "full",
+   "characters": [
+    {
+     "id": "momo",
+     "face": "nervous",
+     "pose": "kneel",
+     "facing": "right",
+     "holding": "flashlight"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "momo",
+     "text": "H-hello?",
+     "kind": "weak"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bed",
+     "x": "right"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "backdrop": "dark",
+   "characters": [
+    {
+     "id": "momo",
+     "face": "speechless",
+     "facing": "right"
+    },
+    {
+     "id": "lily",
+     "face": "curious",
+     "facing": "left"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "wide",
+   "border": "jagged",
+   "characters": [
+    {
+     "id": "momo",
+     "face": {
+      "name": "terrified",
+      "intensity": 1.3
+     },
+     "pose": "scream"
+    },
+    {
+     "id": "lily",
+     "face": "joyful",
+     "pose": "openArms"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "momo",
+     "text": "MOOOOM!",
+     "kind": "shout"
+    },
+    {
+     "speaker": "lily",
+     "text": "Hi! I'm **not sleepy**. And I have a hundred questions!"
+    }
+   ],
+   "objects": [
+    {
+     "name": "bed",
+     "x": "right",
+     "back": true
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "version": 1,
+ "title": "O Último Pênalti",
+ "style": "manga",
+ "format": "story",
+ "characters": [
+  {
+   "id": "lia",
+   "name": "Lia",
+   "sex": "female",
+   "age": "adult",
+   "build": "athletic",
+   "height": "tall",
+   "skin": "brown",
+   "hair": {
+    "style": "highPonytail",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "amber",
+    "shape": "almond"
+   },
+   "brows": "thick",
+   "hat": "headband",
+   "outfit": {
+    "top": "jersey",
+    "topColor": "yellow",
+    "emblem": "bolt",
+    "bottom": "shorts",
+    "bottomColor": "black",
+    "shoes": "sneakers"
+   }
+  },
+  {
+   "id": "bruna",
+   "name": "Bruna",
+   "sex": "female",
+   "age": "adult",
+   "build": "strong",
+   "height": "average",
+   "skin": "light",
+   "hair": {
+    "style": "undercut",
+    "color": "platinum"
+   },
+   "eyes": {
+    "color": "blue",
+    "shape": "narrow"
+   },
+   "face": "square",
+   "outfit": {
+    "top": "jersey",
+    "topColor": "red",
+    "pattern": "vertical",
+    "bottom": "shorts",
+    "bottomColor": "white",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "park",
+   "time": "night",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Final do campeonato. Último pênalti.",
+   "characters": [
+    {
+     "id": "lia",
+     "face": "nervous",
+     "pose": "standing",
+     "facing": "right"
+    },
+    {
+     "id": "bruna",
+     "face": "smug",
+     "pose": "handsOnHips",
+     "facing": "left"
+    }
+   ],
+   "objects": [
+    {
+     "name": "soccerBall",
+     "x": 0.65
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bruna",
+     "text": "Eu nunca perdi um pênalti.",
+     "kind": "speech"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "lia",
+     "face": {
+      "worried": 0.6,
+      "focused": 0.4
+     },
+     "pose": "fists"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "lia",
+     "text": "Ela sempre olha pro canto **errado**...",
+     "kind": "thought"
+    }
+   ]
+  },
+  {
+   "shot": "extreme",
+   "size": "small",
+   "backdrop": "black",
+   "characters": [
+    {
+     "id": "lia",
+     "face": "determined"
+    }
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "large",
+   "border": "slant",
+   "characters": [
+    {
+     "id": "lia",
+     "face": {
+      "determined": 0.7,
+      "shouting": 0.3
+     },
+     "pose": "fly",
+     "holding": "soccerBall",
+     "facing": "right"
+    }
+   ],
+   "effects": [
+    "speed"
+   ],
+   "sfx": [
+    "PAAF!"
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "wide",
+   "characters": [
+    {
+     "id": "lia",
+     "face": "grin",
+     "pose": "offer",
+     "holding": "soccerBall",
+     "facing": "right"
+    },
+    {
+     "id": "bruna",
+     "face": "dumbfounded",
+     "pose": "handsOnHead",
+     "facing": "left"
+    }
+   ],
+   "effects": [
+    "confetti"
+   ],
+   "dialogue": [
+    {
+     "speaker": "bruna",
+     "text": "Como você sabia?!",
+     "kind": "shout"
+    },
+    {
+     "speaker": "lia",
+     "text": "Você nunca perdeu. Eu vi **todos** os seus vídeos.",
+     "kind": "speech"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,280 @@
+{
+ "version": 1,
+ "title": "Mio vs. The Machine",
+ "style": "manga",
+ "format": "page",
+ "characters": [
+  {
+   "id": "mio",
+   "name": "Mio",
+   "sex": "female",
+   "age": "teen",
+   "build": "slim",
+   "height": "short",
+   "skin": "light",
+   "hair": {
+    "style": "bob",
+    "color": "black"
+   },
+   "eyes": {
+    "color": "violet",
+    "shape": "big"
+   },
+   "brows": "thin",
+   "nose": "small",
+   "face": "round",
+   "marks": [
+    "rosy"
+   ],
+   "glasses": "round",
+   "outfit": {
+    "top": "sweater",
+    "topColor": "cream",
+    "bottom": "skirt",
+    "bottomColor": "navy",
+    "shoes": "shoes"
+   }
+  },
+  {
+   "id": "kenta",
+   "name": "Kenta",
+   "sex": "male",
+   "age": "teen",
+   "build": "average",
+   "height": "tall",
+   "skin": "tan",
+   "hair": {
+    "style": "spiky",
+    "color": "brown"
+   },
+   "eyes": {
+    "color": "brown",
+    "shape": "round"
+   },
+   "brows": "thick",
+   "face": "long",
+   "outfit": {
+    "top": "shirt",
+    "topColor": "white",
+    "bottom": "pants",
+    "bottomColor": "gray",
+    "shoes": "sneakers"
+   }
+  },
+  {
+   "id": "machine",
+   "name": "The Machine",
+   "species": "robot",
+   "sex": "neutral",
+   "build": "heavy",
+   "height": "tall",
+   "skin": "red",
+   "eyes": {
+    "color": "amber",
+    "shape": "narrow"
+   },
+   "outfit": {
+    "top": "armor",
+    "topColor": "red",
+    "emblem": "bolt",
+    "bottom": "none",
+    "shoes": "boots"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "classroom",
+   "time": "day",
+   "shot": "wide",
+   "size": "wide",
+   "caption": "Lunch break. The talking vending machine.",
+   "characters": [
+    {
+     "id": "kenta",
+     "face": "scared",
+     "pose": "whisper"
+    },
+    {
+     "id": "mio",
+     "face": "nervous",
+     "pose": "handsTogether",
+     "holding": "money"
+    },
+    {
+     "id": "machine",
+     "face": "neutral",
+     "pose": "armsCrossed"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "kenta",
+     "text": "Don't do it, Mio. It made the **judo captain** cry.",
+     "kind": "whisper"
+    },
+    {
+     "speaker": "mio",
+     "text": "But I'm thirsty...",
+     "kind": "weak"
+    }
+   ]
+  },
+  {
+   "shot": "close",
+   "size": "normal",
+   "border": "slant",
+   "backdrop": "dark",
+   "characters": [
+    {
+     "id": "machine",
+     "face": "evil",
+     "facing": "left"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "machine",
+     "text": "STATE YOUR ORDER. **LOUDLY.**",
+     "kind": "electric"
+    }
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "normal",
+   "characters": [
+    {
+     "id": "mio",
+     "face": {
+      "embarrassed": 0.6,
+      "scared": 0.4
+     },
+     "pose": "shy",
+     "facing": "right"
+    },
+    {
+     "id": "machine",
+     "face": "unimpressed",
+     "pose": "handsOnHips"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "mio",
+     "text": "m... melon soda...",
+     "kind": "whisper"
+    },
+    {
+     "speaker": "machine",
+     "text": "I CANNOT HEAR YOU.",
+     "kind": "electric"
+    }
+   ]
+  },
+  {
+   "shot": "extreme",
+   "size": "wide",
+   "border": "slant",
+   "characters": [
+    {
+     "id": "mio",
+     "face": {
+      "name": "determined",
+      "intensity": 1.4
+     },
+     "facing": "right"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "mio",
+     "text": "Two years of silence. I was saving my voice for **this**.",
+     "kind": "thought"
+    }
+   ],
+   "effects": [
+    "focus"
+   ]
+  },
+  {
+   "shot": "full",
+   "size": "large",
+   "border": "jagged",
+   "backdrop": "white",
+   "characters": [
+    {
+     "id": "mio",
+     "face": {
+      "name": "shouting",
+      "intensity": 1.5
+     },
+     "pose": "punch",
+     "facing": "right"
+    },
+    {
+     "id": "machine",
+     "face": "shocked",
+     "pose": "recoil"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "mio",
+     "text": "**MELON SODA!!!**",
+     "kind": "shout"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "DOOOM!"
+   ]
+  },
+  {
+   "shot": "wide",
+   "size": "small",
+   "characters": [
+    {
+     "id": "mio",
+     "face": "tired",
+     "pose": "slump",
+     "facing": "right"
+    },
+    {
+     "id": "machine",
+     "face": "speechless",
+     "pose": "standing"
+    }
+   ],
+   "effects": [
+    "dust"
+   ]
+  },
+  {
+   "shot": "medium",
+   "size": "normal",
+   "characters": [
+    {
+     "id": "mio",
+     "face": "dumbfounded",
+     "pose": "standing",
+     "facing": "right"
+    },
+    {
+     "id": "machine",
+     "face": "innocent",
+     "pose": "handOnChin"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "machine",
+     "text": "SMALL OR LARGE?",
+     "kind": "electric"
+    }
+   ]
+  }
+ ]
+}

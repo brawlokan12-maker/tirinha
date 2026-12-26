@@ -1,0 +1,171 @@
+{
+ "version": 1,
+ "title": "Room for Two",
+ "style": "flat",
+ "format": "square",
+ "characters": [
+  {
+   "id": "mia",
+   "name": "Mia",
+   "species": "cat",
+   "sex": "female",
+   "age": "adult",
+   "build": "slim",
+   "height": "short",
+   "eyes": {
+    "color": "green",
+    "shape": "almond"
+   },
+   "outfit": {
+    "top": "turtleneck",
+    "topColor": "burgundy",
+    "bottom": "skirt",
+    "bottomColor": "black",
+    "shoes": "boots"
+   }
+  },
+  {
+   "id": "bolt",
+   "name": "Bolt",
+   "species": "dog",
+   "sex": "male",
+   "age": "adult",
+   "build": "round",
+   "height": "tall",
+   "eyes": {
+    "color": "brown",
+    "shape": "big"
+   },
+   "outfit": {
+    "top": "hoodie",
+    "topColor": "yellow",
+    "bottom": "shorts",
+    "bottomColor": "navy",
+    "shoes": "sneakers"
+   }
+  }
+ ],
+ "panels": [
+  {
+   "scene": "street",
+   "time": "storm",
+   "shot": "full",
+   "characters": [
+    {
+     "id": "mia",
+     "face": "smug",
+     "pose": "hold",
+     "holding": "umbrella"
+    },
+    {
+     "id": "bolt",
+     "face": "pleading",
+     "pose": "hugSelf"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "mia",
+     "text": "Cats don't share."
+    },
+    {
+     "speaker": "bolt",
+     "text": "I'm not asking. I'm just... dripping.",
+     "kind": "weak"
+    }
+   ],
+   "effects": [
+    "rain"
+   ]
+  },
+  {
+   "shot": "medium",
+   "characters": [
+    {
+     "id": "mia",
+     "face": "annoyed",
+     "pose": "hold",
+     "holding": "umbrella"
+    },
+    {
+     "id": "bolt",
+     "face": "joyful",
+     "pose": "handsTogether"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "mia",
+     "text": "Fine. One rule: do **not** shake."
+    },
+    {
+     "speaker": "bolt",
+     "text": "I promise!"
+    }
+   ],
+   "effects": [
+    "rain"
+   ]
+  },
+  {
+   "shot": "close",
+   "characters": [
+    {
+     "id": "mia",
+     "face": "suspicious"
+    },
+    {
+     "id": "bolt",
+     "face": {
+      "guilty": 0.6,
+      "panicked": 0.4
+     }
+    }
+   ],
+   "effects": [
+    "rain"
+   ]
+  },
+  {
+   "shot": "full",
+   "border": "jagged",
+   "backdrop": "blue",
+   "characters": [
+    {
+     "id": "mia",
+     "face": "unimpressed",
+     "pose": "hold",
+     "holding": "umbrella"
+    },
+    {
+     "id": "bolt",
+     "face": "relieved",
+     "pose": "dance"
+    }
+   ],
+   "dialogue": [
+    {
+     "speaker": "bolt",
+     "text": "Good news: I'm dry now!"
+    },
+    {
+     "speaker": "mia",
+     "text": "It's raining **under** the umbrella.",
+     "kind": "cold"
+    }
+   ],
+   "objects": [
+    {
+     "name": "puddle",
+     "x": "center"
+    }
+   ],
+   "effects": [
+    "impact"
+   ],
+   "sfx": [
+    "SHAKE!"
+   ]
+  }
+ ]
+}

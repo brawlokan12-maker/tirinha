@@ -1,0 +1,72 @@
+{
+  "name": "tirinha",
+  "version": "0.1.0",
+  "description": "Write a comic as JSON, get a drawn SVG page. Characters, expressions, poses, scenes and balloons in 12 art styles, with no dependencies.",
+  "type": "module",
+  "sideEffects": [
+    "./src/element.js"
+  ],
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./fonts": {
+      "types": "./types/fonts.d.ts",
+      "default": "./src/fonts.js"
+    },
+    "./element": {
+      "types": "./types/element.d.ts",
+      "default": "./src/element.js"
+    },
+    "./schema.json": "./schema.json",
+    "./guide.md": "./docs/WRITING.md",
+    "./fonts/*": "./fonts/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "tirinha": "bin/tirinha.js"
+  },
+  "files": [
+    "src",
+    "types",
+    "fonts",
+    "bin",
+    "schema.json",
+    "docs/*.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "docs": "node tools/docs.mjs",
+    "gallery": "node tools/gallery.mjs",
+    "playground": "node tools/serve.mjs",
+    "format": "npx --yes prettier@3 --write .",
+    "lint": "npx --yes prettier@3 --check . && npx --yes oxlint@1 --deny-warnings src bin test tools/docs.mjs tools/gallery.mjs tools/png.mjs tools/serve.mjs"
+  },
+  "keywords": [
+    "comics",
+    "comic-strip",
+    "comic-generator",
+    "svg",
+    "manga",
+    "characters",
+    "avatar",
+    "storytelling",
+    "json",
+    "generative-art",
+    "llm"
+  ],
+  "homepage": "https://geovanneb.github.io/tirinha/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geovanneb/tirinha.git"
+  },
+  "bugs": "https://github.com/geovanneb/tirinha/issues",
+  "engines": {
+    "node": ">=18.3"
+  },
+  "license": "MIT"
+}
